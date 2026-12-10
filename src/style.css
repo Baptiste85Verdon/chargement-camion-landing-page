@@ -804,3 +804,54 @@ textarea {
 .consentement .bouton {
   flex: 1;
 }
+
+/* --- Ordre de livraison --------------------------------------------------------- */
+.regle {
+  max-width: 70ch;
+  margin-bottom: 12px;
+  color: var(--texte-fort);
+}
+
+.livraisons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 0;
+  margin: 0 0 28px;
+  font-size: 15px;
+  list-style: none;
+}
+
+.livraisons li {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.code {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 22px;
+  padding: 0 4px;
+  font: 600 12px/1 var(--mono);
+  border: 2px solid;
+  border-radius: 2px;
+}
+
+/* Article coincé derrière une commande livrée plus tard : tireté rouge, et le texte le dit. */
+.camion__article--bloque {
+  color: var(--erreur-texte);
+  border: 2px dashed var(--erreur);
+}
+
+.jeu__compteurs .ordre--non {
+  color: var(--erreur-texte);
+  border-color: var(--erreur);
+}
+
+.resultat__verdict {
+  max-width: 75ch;
+  margin-bottom: 18px;
+  font-size: 17px;
+}

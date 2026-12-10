@@ -5,6 +5,11 @@
 // article est un rectangle de cases, qu'on peut tourner d'un quart de tour.
 // Les articles remplissent exactement le camion : un chargement parfait existe,
 // et le solveur le trouve pour de vrai (pas de résultat écrit d'avance).
+//
+// Ordre de livraison : C1 est livrée en premier, C3 en dernier. Un article est
+// « bloqué » quand, sur sa rangée, un article d'une commande livrée plus tard
+// se trouve entre lui et les portes : au premier arrêt, il faudrait décharger
+// pour l'atteindre. Le bon chargement met C3 au fond et C1 près des portes.
 
 export const COLONNES = 10
 export const RANGEES = 4
@@ -26,16 +31,20 @@ export interface Pose {
 }
 
 export const ARTICLES: readonly Article[] = [
-  { id: 'a1', nom: 'Paquet de plaques de plâtre', commande: 1, longueur: 4, largeur: 2 },
-  { id: 'a2', nom: 'Botte de planches', commande: 2, longueur: 4, largeur: 2 },
-  { id: 'a3', nom: 'Palette de parpaings', commande: 3, longueur: 2, largeur: 2 },
-  { id: 'a4', nom: 'Palette de ciment', commande: 1, longueur: 2, largeur: 2 },
+  // C1, livrée en premier : près des portes.
+  { id: 'a1', nom: 'Paquet de plaques de plâtre', commande: 1, longueur: 3, largeur: 2 },
+  { id: 'a2', nom: 'Laine de verre', commande: 1, longueur: 2, largeur: 1 },
+  { id: 'a3', nom: 'Fenêtre de toit', commande: 1, longueur: 2, largeur: 1 },
+  { id: 'a4', nom: 'Carton de quincaillerie', commande: 1, longueur: 2, largeur: 1 },
+  // C2, livrée en deuxième : au milieu.
   { id: 'a5', nom: 'Fenêtres', commande: 2, longueur: 2, largeur: 2 },
-  { id: 'a6', nom: 'Poutre', commande: 3, longueur: 3, largeur: 1 },
-  { id: 'a7', nom: 'Bastaings', commande: 1, longueur: 3, largeur: 1 },
+  { id: 'a6', nom: 'Poutre', commande: 2, longueur: 3, largeur: 1 },
+  { id: 'a7', nom: 'Bastaings', commande: 2, longueur: 3, largeur: 1 },
   { id: 'a8', nom: 'Rails métalliques', commande: 2, longueur: 2, largeur: 1 },
-  { id: 'a9', nom: 'Laine de verre', commande: 3, longueur: 2, largeur: 1 },
-  { id: 'a10', nom: 'Fenêtre de toit', commande: 1, longueur: 2, largeur: 1 },
+  // C3, livrée en dernier : au fond.
+  { id: 'a9', nom: 'Botte de planches', commande: 3, longueur: 4, largeur: 2 },
+  { id: 'a10', nom: 'Palette de parpaings', commande: 3, longueur: 2, largeur: 2 },
+  { id: 'a11', nom: 'Palette de ciment', commande: 3, longueur: 2, largeur: 2 },
 ]
 
 export const CASES_TOTALES = COLONNES * RANGEES
@@ -88,11 +97,38 @@ export function remplissage(posees: readonly Pose[]): number {
   return Math.round((cases.size / CASES_TOTALES) * 100)
 }
 
+/** Les rangées couvertes par une pose, et ses colonnes de début et de fin (exclue). */
+function boite(p: Pose) {
+  const { colonnes, rangees } = emprise(trouverArticle(p.id), p.tourne)
+  return { c0: p.colonne, c1: p.colonne + colonnes, r0: p.rangee, r1: p.rangee + rangees }
+}
+
+/**
+ * `a` est-il bloqué par `b` ? Oui si `b` est entre `a` et les portes, sur au
+ * moins une rangée commune, et que `b` est livré après `a`.
+ */
+export function bloque(a: Pose, b: Pose): boolean {
+  const ca = trouverArticle(a.id).commande
+  const cb = trouverArticle(b.id).commande
+  if (cb <= ca) return false
+  const ba = boite(a)
+  const bb = boite(b)
+  const rangeesCommunes = ba.r0 < bb.r1 && bb.r0 < ba.r1
+  return rangeesCommunes && bb.c0 >= ba.c1
+}
+
+/** Les articles posés qui sont bloqués par une commande livrée plus tard. */
+export function bloques(posees: readonly Pose[]): Pose[] {
+  return posees.filter((a) => posees.some((b) => b !== a && bloque(a, b)))
+}
+
 /**
  * Le solveur : remplit le camion case par case, toujours la première case
  * libre (du fond vers les portes), en essayant chaque article restant dans
- * ses deux sens. Retour arrière dès qu'un article ne tient pas. Avec 10
- * articles, la réponse arrive en quelques millisecondes.
+ * ses deux sens. Retour arrière dès qu'un article ne tient pas, ou qu'il
+ * bloquerait (ou serait bloqué par) un article déjà posé : l'ordre de
+ * livraison est respecté. Avec 11 articles, la réponse arrive en quelques
+ * millisecondes.
  */
 export function resoudre(articles: readonly Article[] = ARTICLES): Pose[] | null {
   const posees: Pose[] = []
@@ -117,6 +153,7 @@ export function resoudre(articles: readonly Article[] = ARTICLES): Pose[] | null
         essayes.add(cle)
         const pose = { id: a.id, ...libre, tourne }
         if (!verifier(pose, posees).permis) continue
+        if (posees.some((p) => bloque(p, pose) || bloque(pose, p))) continue
         posees.push(pose)
         const cases = casesDe(pose)
         cases.forEach((c) => occupe.add(c))
@@ -128,5 +165,7 @@ export function resoudre(articles: readonly Article[] = ARTICLES): Pose[] | null
     return false
   }
 
-  return chercher(articles) ? posees : null
+  // Les commandes livrées en dernier d'abord : elles vont au fond, comme sur le quai.
+  const parLivraison = [...articles].sort((a, b) => b.commande - a.commande)
+  return chercher(parLivraison) ? posees : null
 }

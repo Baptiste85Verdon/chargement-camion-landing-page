@@ -10,6 +10,7 @@ import {
   COLONNES,
   type Pose,
   RANGEES,
+  bloques,
   casesDe,
   emprise,
   remplissage,
@@ -73,6 +74,8 @@ const boutonTourner = element<HTMLButtonElement>('jeu-tourner')
 const sansChrono = element<HTMLInputElement>('jeu-sans-chrono')
 const affichageTemps = element<HTMLSpanElement>('jeu-temps')
 const affichageRemplissage = element<HTMLSpanElement>('jeu-remplissage')
+const affichageOrdre = element<HTMLSpanElement>('jeu-ordre')
+const RANGS = ['', 'livrée 1re', 'livrée 2e', 'livrée en dernier']
 const resultat = element<HTMLDivElement>('jeu-resultat')
 
 interface Etat {
@@ -105,6 +108,7 @@ function dire(texte: string) {
 
 function grille(cible: HTMLElement, posees: readonly Pose[], interactive: boolean) {
   cible.replaceChildren()
+  const coinces = new Set(bloques(posees).map((p) => p.id))
   if (interactive) {
     for (let r = 0; r < RANGEES; r++) {
       for (let c = 0; c < COLONNES; c++) {
@@ -124,12 +128,16 @@ function grille(cible: HTMLElement, posees: readonly Pose[], interactive: boolea
     const a = trouverArticle(p.id)
     const { colonnes, rangees } = emprise(a, p.tourne)
     const bloc = document.createElement(interactive ? 'button' : 'span')
-    bloc.className = `camion__article c${a.commande}`
+    const coince = coinces.has(p.id)
+    bloc.className = `camion__article c${a.commande}${coince ? ' camion__article--bloque' : ''}`
     bloc.style.gridArea = `${p.rangee + 1} / ${p.colonne + 1} / span ${rangees} / span ${colonnes}`
-    bloc.textContent = `C${a.commande}`
+    bloc.textContent = coince ? `C${a.commande} bloqué` : `C${a.commande}`
     if (bloc instanceof HTMLButtonElement) {
       bloc.type = 'button'
-      bloc.setAttribute('aria-label', `${a.nom}, commande C${a.commande}, posé. Retirer`)
+      bloc.setAttribute(
+        'aria-label',
+        `${a.nom}, commande C${a.commande}, posé${coince ? ', bloqué derrière une commande livrée plus tard' : ''}. Retirer`,
+      )
       bloc.addEventListener('click', () => retirer(p.id))
     }
     cible.appendChild(bloc)
@@ -172,7 +180,7 @@ function afficherListe() {
     nom.textContent = a.nom
     const taille = document.createElement('span')
     taille.className = 'piece__taille'
-    taille.textContent = `C${a.commande} · ${colonnes} × ${rangees}`
+    taille.textContent = `C${a.commande} ${RANGS[a.commande]} · ${colonnes} × ${rangees}`
     b.append(nom, forme(colonnes, rangees, a.commande), taille)
     b.addEventListener('click', () => choisir_(a.id))
     b.addEventListener('pointerdown', (e) => commencerGlisser(e, a.id))
@@ -185,7 +193,11 @@ function rafraichir() {
   grille(camion, etat.posees, true)
   afficherListe()
   affichageRemplissage.textContent = `${remplissage(etat.posees)} % rempli`
+  const n = bloques(etat.posees).length
+  affichageOrdre.textContent = n === 0 ? 'ordre respecté' : `${n} bloqué${n > 1 ? 's' : ''}`
+  affichageOrdre.classList.toggle('ordre--non', n > 0)
   boutonTourner.disabled = !etat.enCours || !etat.choisi
+  element<HTMLButtonElement>('jeu-terminer').disabled = !etat.enCours
 }
 
 function choisir_(id: string) {
@@ -224,7 +236,12 @@ function poser(id: string, colonne: number, rangee: number): boolean {
   etat.posees = [...etat.posees.filter((p) => p.id !== id), pose]
   etat.choisi = null
   rafraichir()
-  dire(`${a.nom} posé. Camion rempli à ${remplissage(etat.posees)} %.`)
+  const coince = bloques(etat.posees).some((p) => p.id === id)
+  dire(
+    `${a.nom} posé. Camion rempli à ${remplissage(etat.posees)} %.${
+      coince ? ' Attention : il est coincé derrière une commande livrée plus tard.' : ''
+    }`,
+  )
   if (etat.posees.length === ARTICLES.length) terminer()
   return true
 }
@@ -379,6 +396,7 @@ function terminer() {
   etat.minuteur = null
   const duree = Math.round((Date.now() - etat.debut) / 1000)
   const score = remplissage(etat.posees)
+  const coinces = bloques(etat.posees).length
   dernierScore = score
 
   const t0 = performance.now()
@@ -386,9 +404,15 @@ function terminer() {
   const ms = Math.max(1, Math.round(performance.now() - t0))
 
   element('score-vous').textContent = `${score} %`
-  element('score-vous-detail').textContent = `${etat.posees.length} articles sur ${ARTICLES.length}, en ${duree} s`
+  element('score-vous-detail').textContent =
+    `${etat.posees.length} articles sur ${ARTICLES.length}, en ${duree} s · ` +
+    (coinces === 0
+      ? 'ordre de livraison respecté'
+      : `${coinces} article${coinces > 1 ? 's' : ''} bloqué${coinces > 1 ? 's' : ''}`)
   element('score-algo').textContent = `${remplissage(solution)} %`
-  element('score-algo-detail').textContent = `${solution.length} articles sur ${ARTICLES.length}, en ${ms} ms`
+  element('score-algo-detail').textContent =
+    `${solution.length} articles sur ${ARTICLES.length}, en ${ms} ms · ordre de livraison respecté`
+  element('resultat-verdict').textContent = verdict(score, coinces, duree)
   grille(element('jeu-solution'), solution, false)
   rafraichir()
   resultat.hidden = false
@@ -398,11 +422,23 @@ function terminer() {
   element('resultat-titre').focus()
 
   etiqueter('score_jeu', String(score))
+  etiqueter('ordre_respecte', coinces === 0 ? 'oui' : 'non')
   suivre('partie_terminee')
   if (score === 100) suivre('partie_parfaite')
 }
 
+/** Ce que dit le résultat : rempli ou non, ordre respecté ou non. */
+function verdict(score: number, coinces: number, duree: number): string {
+  const temps = `en ${duree} s`
+  if (score === 100 && coinces === 0)
+    return `Chargement parfait ${temps}, et dans le bon ordre. Vous chargez comme un ancien.`
+  if (coinces > 0)
+    return `Camion rempli à ${score} % ${temps}, mais ${coinces} article${coinces > 1 ? 's sont coincés' : ' est coincé'} derrière une commande livrée plus tard : au premier arrêt, il faudra décharger pour l’atteindre. L’application respecte l’ordre de livraison automatiquement.`
+  return `Ordre de livraison respecté, mais il reste ${100 - score} % de place dans le camion. L’application, elle, le remplit entièrement.`
+}
+
 boutonDemarrer.addEventListener('click', demarrer)
+element('jeu-terminer').addEventListener('click', terminer)
 boutonTourner.addEventListener('click', tourner)
 element('jeu-rejouer').addEventListener('click', demarrer)
 rafraichir()
