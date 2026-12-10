@@ -156,6 +156,10 @@ a:hover {
   list-style: none;
 }
 
+.navigation .bouton {
+  gap: 0;
+}
+
 .navigation a:not(.bouton) {
   font-weight: 600;
   font-size: 14px;
@@ -455,7 +459,7 @@ a:hover {
 
 .appli__corps {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 280px;
   gap: 16px;
   padding: 16px;
 }
@@ -966,7 +970,9 @@ textarea {
 
 /* Sur téléphone, les articles forment un bandeau qui défile de côté, juste au-dessus du plan. */
 @media (width < 900px) {
+  /* Au-dessus du camion sur téléphone, pour l'avoir sous les yeux en jouant. */
   .appli__zone {
+    order: -1;
     min-width: 0;
     padding-top: 12px;
   }

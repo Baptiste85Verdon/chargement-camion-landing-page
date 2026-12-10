@@ -43,14 +43,14 @@
       <section class="accroche largeur" aria-labelledby="titre-accroche">
         <div class="accroche__texte">
           <p class="surtitre">Pour les négoces, coopératives et artisans qui livrent</p>
-          <h1 id="titre-accroche">Chargez vos camions comme vos meilleurs chargeurs.</h1>
+          <h1 id="titre-accroche">Moins de temps sur le quai. Plus de livraisons sur la route.</h1>
           <p class="accroche__chapeau">
-            Le plan de chargement calculé en quelques secondes, puis guidé sur le quai.
+            Votre plan de chargement en quelques secondes, et un camion chargé juste du premier coup.
           </p>
           <ul class="atouts">
-            <li>Ordre de livraison respecté</li>
-            <li>Poids équilibré</li>
-            <li>Guidage sur tablette</li>
+            <li>Plan calculé en quelques secondes</li>
+            <li>Moins de trajets en trop</li>
+            <li>Nouveaux autonomes plus vite</li>
           </ul>
           <div class="actions">
             <a class="bouton bouton--principal" href="#jeu">Relever le défi en 30 s</a>
@@ -104,20 +104,6 @@
             </div>
 
             <div class="appli__corps">
-              <div class="appli__zone carte" id="jeu-zone">
-                <h3 class="carte__titre">
-                  Articles à placer <span class="compte donnees" id="jeu-compte">11</span>
-                </h3>
-                <div
-                  class="appli__defilement"
-                  tabindex="0"
-                  role="region"
-                  aria-label="Liste des articles à placer"
-                >
-                  <ul class="plateau__liste" id="jeu-articles"></ul>
-                </div>
-              </div>
-
               <div class="appli__plan carte">
                 <div class="plan__entete">
                   <h3 class="carte__titre">Vue de dessus</h3>
@@ -153,6 +139,20 @@
                 </div>
                 <p class="annonce" id="jeu-annonce" role="status" aria-live="polite"></p>
               </div>
+              <div class="appli__zone carte" id="jeu-zone">
+                <h3 class="carte__titre">
+                  Articles à placer <span class="compte donnees" id="jeu-compte">11</span>
+                </h3>
+                <div
+                  class="appli__defilement"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Liste des articles à placer"
+                >
+                  <ul class="plateau__liste" id="jeu-articles"></ul>
+                </div>
+              </div>
+
             </div>
 
             <div class="resultat" id="jeu-resultat" hidden>
