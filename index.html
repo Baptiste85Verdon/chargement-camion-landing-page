@@ -28,7 +28,11 @@
           <ul class="navigation">
             <li><a href="#jeu">Le défi</a></li>
             <li><a href="#fonctionnement">Comment ça marche</a></li>
-            <li><a class="bouton bouton--petit" href="#contact">Tester dans votre dépôt</a></li>
+            <li>
+              <a class="bouton bouton--petit" href="#contact"
+                >Tester<span class="long"> dans votre dépôt</span></a
+              >
+            </li>
           </ul>
         </nav>
       </div>
@@ -39,17 +43,18 @@
       <section class="accroche largeur" aria-labelledby="titre-accroche">
         <div class="accroche__texte">
           <p class="surtitre">Pour les négoces, coopératives et artisans qui livrent</p>
-          <h1 id="titre-accroche">
-            Le chargement de vos anciens, accessible à vos nouveaux, sur le quai.
-          </h1>
+          <h1 id="titre-accroche">Chargez vos camions comme vos meilleurs chargeurs.</h1>
           <p class="accroche__chapeau">
-            Calculez le plan de chargement de vos camions en quelques secondes, ajustez-le à la
-            main si besoin, puis guidez le chargement étape par étape. Moins de trajets en trop,
-            moins de casse, et des nouveaux autonomes plus vite.
+            Le plan de chargement calculé en quelques secondes, puis guidé sur le quai.
           </p>
+          <ul class="atouts">
+            <li>Ordre de livraison respecté</li>
+            <li>Poids équilibré</li>
+            <li>Guidage sur tablette</li>
+          </ul>
           <div class="actions">
-            <a class="bouton bouton--principal" href="#jeu">Relever le défi en 30 secondes</a>
-            <a class="bouton" id="lien-demo" href="#">Voir la démo de l’application</a>
+            <a class="bouton bouton--principal" href="#jeu">Relever le défi en 30 s</a>
+            <a class="bouton" id="lien-demo" href="#">Voir la démo</a>
           </div>
         </div>
         <figure class="accroche__visuel" aria-hidden="true">
@@ -66,70 +71,89 @@
             <span class="bloc bloc--c1" style="grid-area: 1 / 9 / 2 / 11">C1</span>
             <span class="bloc bloc--c1" style="grid-area: 2 / 9 / 3 / 11">C1</span>
           </div>
-          <figcaption class="legende">
-            Vue de dessus · C3, livrée en dernier, au fond ; C1, livrée en premier, près des portes
-          </figcaption>
+          <figcaption class="legende">Vue de dessus · C1 livrée en premier, près des portes</figcaption>
         </figure>
       </section>
 
-      <!-- Mini-jeu -->
+      <!-- Mini-jeu, présenté comme un écran de l'application -->
       <section id="jeu" class="section section--blanche" aria-labelledby="titre-jeu">
         <div class="largeur">
           <p class="surtitre">Le défi</p>
           <h2 id="titre-jeu">Chargez ce camion en 30 secondes</h2>
           <p class="section__intro">
-            Placez les onze articles dans la caisse, vue de dessus. Glissez-les, ou choisissez un
-            article puis une case. Tournez-le avec le bouton ou la touche R. Un clic sur un article
-            posé le remet dans la liste.
+            Placez les 11 articles, dans le bon ordre, puis comparez avec l’application.
           </p>
-          <p class="regle">
-            <strong>La règle du quai :</strong> le camion livre C1, puis C2, puis C3. Ce qui sort
-            en premier doit être près des portes. Un article coincé derrière une commande livrée
-            plus tard oblige à décharger au premier arrêt.
-          </p>
-          <ul class="livraisons" aria-label="Ordre de livraison">
-            <li><span class="code c1">C1</span> <span>livrée en 1re · près des portes</span></li>
-            <li><span class="code c2">C2</span> <span>livrée en 2e</span></li>
-            <li><span class="code c3">C3</span> <span>livrée en dernier · au fond</span></li>
-          </ul>
 
-          <div class="jeu">
-            <div class="jeu__barre">
-              <button type="button" class="bouton bouton--principal" id="jeu-demarrer">
-                Commencer
-              </button>
-              <button type="button" class="bouton" id="jeu-tourner" disabled>
-                Tourner l’article (R)
-              </button>
-              <button type="button" class="bouton" id="jeu-terminer" disabled>J’ai fini</button>
-              <label class="case-a-cocher">
-                <input type="checkbox" id="jeu-sans-chrono" />
-                Jouer sans limite de temps
-              </label>
-              <p class="jeu__compteurs donnees" aria-hidden="true">
+          <div class="appli">
+            <div class="appli__barre">
+              <span class="appli__marque">
+                <svg class="marque__logo" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="6" width="14" height="11" rx="1" />
+                  <path d="M16 10h3.5l2.5 3v4h-6z" />
+                  <circle cx="6.5" cy="18.5" r="1.8" />
+                  <circle cx="18" cy="18.5" r="1.8" />
+                </svg>
+                Plan de chargement
+              </span>
+              <span class="appli__tournee">Tournée défi · 3 commandes</span>
+              <p class="appli__compteurs donnees" aria-hidden="true">
                 <span id="jeu-temps">30 s</span>
                 <span id="jeu-remplissage">0 % rempli</span>
                 <span id="jeu-ordre">ordre respecté</span>
               </p>
             </div>
 
-            <div class="jeu__zone">
-              <div>
-                <div class="reperes"><span>◂ Fond (cabine)</span><span>Portes ▸</span></div>
+            <div class="appli__corps">
+              <div class="appli__zone carte" id="jeu-zone">
+                <h3 class="carte__titre">
+                  Articles à placer <span class="compte donnees" id="jeu-compte">11</span>
+                </h3>
+                <div
+                  class="appli__defilement"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Liste des articles à placer"
+                >
+                  <ul class="plateau__liste" id="jeu-articles"></ul>
+                </div>
+              </div>
+
+              <div class="appli__plan carte">
+                <div class="plan__entete">
+                  <h3 class="carte__titre">Vue de dessus</h3>
+                  <ul class="livraisons" aria-label="Ordre de livraison">
+                    <li><span class="code c1">C1</span><span>livrée en 1re</span></li>
+                    <li><span class="code c2">C2</span><span>en 2e</span></li>
+                    <li><span class="code c3">C3</span><span>en dernier</span></li>
+                  </ul>
+                </div>
+                <p class="regle">
+                  Ce qui sort en premier va près des portes. Glissez un article, ou choisissez-le
+                  puis une case. Touche R pour le tourner.
+                </p>
+                <div class="reperes" aria-hidden="true">
+                  <span>◂ Fond (cabine)</span><span>Portes ▸</span>
+                </div>
                 <div
                   class="camion"
                   id="jeu-camion"
                   role="group"
                   aria-label="Caisse du camion, 10 cases de long sur 4 de large"
                 ></div>
-              </div>
-              <div class="plateau">
-                <h3 class="plateau__titre">Articles à placer</h3>
-                <ul class="plateau__liste" id="jeu-articles"></ul>
+                <div class="appli__outils">
+                  <button type="button" class="bouton bouton--principal" id="jeu-demarrer">
+                    Commencer
+                  </button>
+                  <button type="button" class="bouton" id="jeu-tourner" disabled>Tourner (R)</button>
+                  <button type="button" class="bouton" id="jeu-terminer" disabled>J’ai fini</button>
+                  <label class="case-a-cocher">
+                    <input type="checkbox" id="jeu-sans-chrono" />
+                    Sans limite de temps
+                  </label>
+                </div>
+                <p class="annonce" id="jeu-annonce" role="status" aria-live="polite"></p>
               </div>
             </div>
-
-            <p class="annonce" id="jeu-annonce" role="status" aria-live="polite"></p>
 
             <div class="resultat" id="jeu-resultat" hidden>
               <h3 class="resultat__titre" id="resultat-titre" tabindex="-1">Votre résultat</h3>
@@ -150,10 +174,6 @@
                 <p class="legende">Le chargement calculé par l’application</p>
                 <div class="camion camion--solution" id="jeu-solution" aria-hidden="true"></div>
               </div>
-              <p class="resultat__morale">
-                Sur un vrai quai, le calcul tient aussi compte du poids, de l’équilibre et des
-                articles fragiles, en plus de l’ordre de livraison.
-              </p>
               <div class="actions">
                 <button type="button" class="bouton" id="jeu-rejouer">Rejouer</button>
                 <a class="bouton bouton--principal" href="#contact">Tester dans votre dépôt</a>
@@ -166,29 +186,19 @@
       <!-- Problème -->
       <section class="section largeur" aria-labelledby="titre-probleme">
         <p class="surtitre">Le constat</p>
-        <h2 id="titre-probleme">Charger un camion, ça ne s’apprend nulle part</h2>
+        <h2 id="titre-probleme">Charger un camion ne s’apprend nulle part</h2>
         <div class="trois-colonnes">
           <article class="carte">
             <h3>Un savoir-faire qui part à la retraite</h3>
-            <p>
-              Dans beaucoup de dépôts, les chargeurs qui savent tout faire tenir ont vingt ans de
-              métier. Quand ils partent, leurs astuces partent avec eux.
-            </p>
+            <p>Les chargeurs qui font tout tenir ont vingt ans de métier. Leurs astuces partent avec eux.</p>
           </article>
           <article class="carte">
             <h3>Des erreurs qui coûtent cher</h3>
-            <p>
-              Une fenêtre sous une palette, un article qui ne rentre plus, une commande au fond du
-              camion livrée en premier : c’est de la casse, un trajet en plus, un client qui
-              attend.
-            </p>
+            <p>Une commande coincée au fond, une fenêtre cassée : un trajet en plus, un client qui attend.</p>
           </article>
           <article class="carte">
             <h3>Des outils pensés pour le bureau</h3>
-            <p>
-              Les logiciels de plan de chargement existent, mais ils s’arrêtent au rapport
-              imprimé. Personne ne guide le chargeur sur le quai, devant le camion.
-            </p>
+            <p>Les logiciels existants s’arrêtent au rapport imprimé. Personne ne guide sur le quai.</p>
           </article>
         </div>
       </section>
@@ -206,28 +216,17 @@
             <li class="etape">
               <span class="etape__numero donnees">01</span>
               <h3>Choisissez les commandes</h3>
-              <p>
-                Les articles et les commandes du jour viennent de votre logiciel de gestion, ou
-                d’un catalogue simple si vous n’en avez pas. Vous décrivez une fois vos
-                articles hors norme : fragile, debout uniquement, rien dessus.
-              </p>
+              <p>Celles du jour arrivent de votre logiciel de gestion.</p>
             </li>
             <li class="etape">
               <span class="etape__numero donnees">02</span>
               <h3>Calculez, puis ajustez</h3>
-              <p>
-                Le plan respecte le poids, l’équilibre et l’ordre de livraison. Un chargeur
-                expérimenté peut tout déplacer à la main : l’application vérifie chaque
-                position.
-              </p>
+              <p>Poids, équilibre et ordre de livraison respectés. Tout reste ajustable à la main.</p>
             </li>
             <li class="etape">
               <span class="etape__numero donnees">03</span>
               <h3>Chargez, guidé sur le quai</h3>
-              <p>
-                Sur une tablette près du camion, chaque article s’affiche à son tour, avec sa
-                place exacte. Un problème ? Signalez-le, le plan se recalcule.
-              </p>
+              <p>Sur une tablette, chaque article s’affiche à son tour, à sa place exacte.</p>
             </li>
           </ol>
         </div>
@@ -238,10 +237,7 @@
         <div class="contact__texte">
           <p class="surtitre">Pour les professionnels</p>
           <h2 id="titre-contact">Testez-le dans votre dépôt</h2>
-          <p>
-            Nous cherchons quelques entreprises pour tester l’application sur leurs vraies
-            livraisons. Laissez-nous vos coordonnées : nous vous recontactons pour en parler.
-          </p>
+          <p>Nous cherchons quelques entreprises pour un essai sur leurs vraies livraisons.</p>
           <p class="note">
             Projet étudiant mené dans le cadre du Challenge Lean Startup de My Digital School.
           </p>
@@ -305,9 +301,8 @@
     >
       <h2 id="consentement-titre" class="consentement__titre">Mesure d’audience</h2>
       <p>
-        Avec votre accord, nous utilisons Microsoft Clarity pour comprendre comment la page est
-        utilisée (clics, défilement, enregistrements anonymisés des visites). Les champs du
-        formulaire sont masqués. Vous pouvez changer d’avis à tout moment en bas de page.
+        Avec votre accord, Microsoft Clarity mesure l’usage de la page (clics, défilement,
+        visites enregistrées sans les champs du formulaire). Modifiable en bas de page.
       </p>
       <div class="actions">
         <button type="button" class="bouton" id="consentement-refuser">Refuser</button>

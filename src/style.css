@@ -47,6 +47,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Les ancres ne passent pas sous l'en-tête collant. */
+section[id] {
+  scroll-margin-top: 72px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -125,6 +130,7 @@ a:hover {
 }
 
 .marque {
+  white-space: nowrap;
   display: inline-flex;
   gap: 10px;
   align-items: center;
@@ -165,6 +171,12 @@ a:hover {
 @media (width < 760px) {
   .navigation li:not(:last-child) {
     display: none;
+  }
+
+  .navigation .bouton {
+    padding: 0 10px;
+    font-size: 13px;
+    white-space: nowrap;
   }
 }
 
@@ -317,17 +329,35 @@ a:hover {
 }
 
 .accroche h1 {
-  margin-bottom: 20px;
-  font-size: clamp(32px, 4.4vw, 48px);
+  margin-bottom: 16px;
+  font-size: clamp(34px, 5vw, 56px);
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
 .accroche__chapeau {
-  max-width: 56ch;
-  margin-bottom: 28px;
-  font-size: 18px;
+  max-width: 44ch;
+  margin-bottom: 20px;
+  font-size: 20px;
   color: var(--texte-fort);
+}
+
+.atouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0 0 28px;
+  list-style: none;
+}
+
+.atouts li {
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-controle);
 }
 
 .accroche__visuel {
@@ -360,51 +390,142 @@ a:hover {
 }
 
 .bloc--c1 {
-  color: var(--cmd1-bord);
+  color: var(--encre);
   background: var(--cmd1-fond);
   border-color: var(--cmd1-bord);
 }
 
 .bloc--c2 {
-  color: var(--cmd2-bord);
+  color: var(--encre);
   background: var(--cmd2-fond);
   border-color: var(--cmd2-bord);
 }
 
 .bloc--c3 {
-  color: var(--cmd3-bord);
+  color: var(--encre);
   background: var(--cmd3-fond);
   border-color: var(--cmd3-bord);
 }
 
-/* --- Mini-jeu --------------------------------------------------------------- */
-.jeu {
-  padding: 24px;
+/* --- Mini-jeu, présenté comme un écran de l'application ------------------------ */
+.appli {
+  overflow: hidden;
   background: var(--fond-page);
-  border: 1px solid var(--bordure);
+  border: 1px solid var(--bordure-controle);
   border-radius: var(--rayon-carte);
 }
 
-.jeu__barre {
+.appli__barre {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 16px;
+  gap: 8px 20px;
   align-items: center;
-  margin-bottom: 20px;
-}
-
-.jeu__compteurs {
-  display: flex;
-  gap: 16px;
-  margin-left: auto;
-  font-size: 15px;
-}
-
-.jeu__compteurs span {
-  padding: 6px 10px;
+  min-height: 56px;
+  padding: 8px 16px;
   background: var(--surface);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.appli__marque {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.appli__tournee {
+  font-size: 14px;
+  color: var(--texte-doux);
+}
+
+.appli__compteurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 14px;
+}
+
+.appli__compteurs span {
+  padding: 4px 10px;
+  background: var(--fond-page);
   border: 1px solid var(--bordure);
   border-radius: var(--rayon-controle);
+}
+
+.appli__corps {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px;
+}
+
+.carte__titre {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 16px;
+}
+
+.compte {
+  padding: 1px 8px;
+  font-size: 13px;
+  font-weight: 400;
+  background: var(--fond-page);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-controle);
+}
+
+/* La liste prend la hauteur du plan et défile : pas de grand vide dessous. */
+.appli__zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px 0 0;
+}
+
+.appli__zone .carte__titre {
+  padding: 0 16px 12px;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.appli__defilement {
+  position: absolute;
+  inset: 58px 0 0;
+  padding: 12px 16px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.appli__plan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.plan__entete {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.appli__outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+@media (width < 900px) {
+  .appli__corps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
 }
 
 .case-a-cocher {
@@ -421,19 +542,6 @@ a:hover {
   height: 20px;
   margin: 2px 0 0;
   accent-color: var(--action);
-}
-
-.jeu__zone {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 24px;
-  align-items: start;
-}
-
-@media (width < 900px) {
-  .jeu__zone {
-    grid-template-columns: 1fr;
-  }
 }
 
 .reperes {
@@ -494,21 +602,9 @@ a:hover {
   cursor: default;
 }
 
-.plateau {
-  padding: 16px;
-  background: var(--surface);
-  border: 1px dashed var(--bordure-controle);
-  border-radius: var(--rayon-carte);
-}
-
-.plateau__titre {
-  margin-bottom: 12px;
-  font-size: 15px;
-}
-
 .plateau__liste {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 8px;
   padding: 0;
   margin: 0;
@@ -521,10 +617,11 @@ a:hover {
 }
 
 .piece {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 6px;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  align-items: center;
+  width: 100%;
   padding: 8px 10px;
   font: 600 13px/1.2 var(--sans);
   color: var(--encre);
@@ -554,8 +651,19 @@ a:hover {
 }
 
 .piece__taille {
+  grid-column: 1;
   font: 400 12px/1 var(--mono);
   color: var(--texte-doux);
+}
+
+.piece__forme {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+}
+
+.piece:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
 }
 
 .fantome {
@@ -569,19 +677,19 @@ a:hover {
 }
 
 .c1 {
-  color: var(--cmd1-bord);
+  color: var(--encre);
   background: var(--cmd1-fond);
   border-color: var(--cmd1-bord);
 }
 
 .c2 {
-  color: var(--cmd2-bord);
+  color: var(--encre);
   background: var(--cmd2-fond);
   border-color: var(--cmd2-bord);
 }
 
 .c3 {
-  color: var(--cmd3-bord);
+  color: var(--encre);
   background: var(--cmd3-fond);
   border-color: var(--cmd3-bord);
 }
@@ -594,8 +702,8 @@ a:hover {
 }
 
 .resultat {
-  padding-top: 24px;
-  margin-top: 20px;
+  padding: 20px 16px 16px;
+  background: var(--surface);
   border-top: 1px solid var(--bordure);
 }
 
@@ -807,18 +915,17 @@ textarea {
 
 /* --- Ordre de livraison --------------------------------------------------------- */
 .regle {
-  max-width: 70ch;
-  margin-bottom: 12px;
+  font-size: 14px;
   color: var(--texte-fort);
 }
 
 .livraisons {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 6px 14px;
   padding: 0;
-  margin: 0 0 28px;
-  font-size: 15px;
+  margin: 0;
+  font-size: 14px;
   list-style: none;
 }
 
@@ -829,6 +936,7 @@ textarea {
 }
 
 .code {
+  color: var(--encre);
   display: inline-grid;
   place-items: center;
   min-width: 30px;
@@ -845,7 +953,7 @@ textarea {
   border: 2px dashed var(--erreur);
 }
 
-.jeu__compteurs .ordre--non {
+.appli__compteurs .ordre--non {
   color: var(--erreur-texte);
   border-color: var(--erreur);
 }
@@ -854,4 +962,40 @@ textarea {
   max-width: 75ch;
   margin-bottom: 18px;
   font-size: 17px;
+}
+
+/* Sur téléphone, les articles forment un bandeau qui défile de côté, juste au-dessus du plan. */
+@media (width < 900px) {
+  .appli__zone {
+    min-width: 0;
+    padding-top: 12px;
+  }
+
+  .appli__zone .carte__titre {
+    padding-bottom: 8px;
+  }
+
+  .appli__defilement {
+    position: static;
+    padding: 10px 12px 12px;
+    overflow: auto hidden;
+  }
+
+  .plateau__liste {
+    flex-direction: row;
+  }
+
+  .plateau__liste li {
+    flex: none;
+  }
+
+  .piece {
+    width: 190px;
+  }
+}
+
+@media (width < 440px) {
+  .long {
+    display: none;
+  }
 }

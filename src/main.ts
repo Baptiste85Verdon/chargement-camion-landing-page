@@ -75,7 +75,7 @@ const sansChrono = element<HTMLInputElement>('jeu-sans-chrono')
 const affichageTemps = element<HTMLSpanElement>('jeu-temps')
 const affichageRemplissage = element<HTMLSpanElement>('jeu-remplissage')
 const affichageOrdre = element<HTMLSpanElement>('jeu-ordre')
-const RANGS = ['', 'livrée 1re', 'livrée 2e', 'livrée en dernier']
+const RANGS = ['', 'livrée 1re', 'livrée 2e', 'en dernier']
 const resultat = element<HTMLDivElement>('jeu-resultat')
 
 interface Etat {
@@ -160,6 +160,7 @@ function forme(colonnes: number, rangees: number, commande: number): HTMLElement
 function afficherListe() {
   liste.replaceChildren()
   const restants = ARTICLES.filter((a) => !etat.posees.some((p) => p.id === a.id))
+  element('jeu-compte').textContent = String(restants.length)
   if (restants.length === 0) {
     const li = document.createElement('li')
     li.className = 'plateau__vide'
