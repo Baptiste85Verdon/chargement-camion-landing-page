@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plan de chargement · Le savoir-faire du quai, à portée de vos nouveaux</title>
+    <meta
+      name="description"
+      content="Calculez le plan de chargement de vos camions de livraison en quelques secondes, ajustez-le à la main, puis guidez le chargement étape par étape sur le quai."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
+    <header class="entete">
+      <div class="largeur entete__ligne">
+        <a class="marque" href="#" aria-label="Plan de chargement, accueil">
+          <svg class="marque__logo" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="6" width="14" height="11" rx="1" />
+            <path d="M16 10h3.5l2.5 3v4h-6z" />
+            <circle cx="6.5" cy="18.5" r="1.8" />
+            <circle cx="18" cy="18.5" r="1.8" />
+          </svg>
+          Plan de chargement
+        </a>
+        <nav aria-label="Sections">
+          <ul class="navigation">
+            <li><a href="#jeu">Le défi</a></li>
+            <li><a href="#fonctionnement">Comment ça marche</a></li>
+            <li><a class="bouton bouton--petit" href="#contact">Tester dans votre dépôt</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <!-- Accroche -->
+      <section class="accroche largeur" aria-labelledby="titre-accroche">
+        <div class="accroche__texte">
+          <p class="surtitre">Pour les négoces, coopératives et artisans qui livrent</p>
+          <h1 id="titre-accroche">
+            Le chargement de vos anciens, accessible à vos nouveaux, sur le quai.
+          </h1>
+          <p class="accroche__chapeau">
+            Calculez le plan de chargement de vos camions en quelques secondes, ajustez-le à la
+            main si besoin, puis guidez le chargement étape par étape. Moins de trajets en trop,
+            moins de casse, et des nouveaux autonomes plus vite.
+          </p>
+          <div class="actions">
+            <a class="bouton bouton--principal" href="#jeu">Relever le défi en 30 secondes</a>
+            <a class="bouton" id="lien-demo" href="#">Voir la démo de l’application</a>
+          </div>
+        </div>
+        <figure class="accroche__visuel" aria-hidden="true">
+          <div class="mini-camion">
+            <span class="bloc bloc--c1" style="grid-area: 1 / 1 / 3 / 5">C1</span>
+            <span class="bloc bloc--c2" style="grid-area: 3 / 1 / 5 / 5">C2</span>
+            <span class="bloc bloc--c3" style="grid-area: 1 / 5 / 3 / 7">C3</span>
+            <span class="bloc bloc--c1" style="grid-area: 3 / 5 / 5 / 7">C1</span>
+            <span class="bloc bloc--c2" style="grid-area: 1 / 7 / 2 / 10">C2</span>
+            <span class="bloc bloc--c3" style="grid-area: 2 / 7 / 3 / 10">C3</span>
+            <span class="bloc bloc--c1" style="grid-area: 1 / 10 / 3 / 11">C1</span>
+            <span class="bloc bloc--c2" style="grid-area: 3 / 7 / 5 / 9">C2</span>
+            <span class="bloc bloc--c3" style="grid-area: 3 / 9 / 4 / 11">C3</span>
+            <span class="bloc bloc--c1" style="grid-area: 4 / 9 / 5 / 11">C1</span>
+          </div>
+          <figcaption class="legende">Vue de dessus · fond à gauche, portes à droite</figcaption>
+        </figure>
+      </section>
+
+      <!-- Mini-jeu -->
+      <section id="jeu" class="section section--blanche" aria-labelledby="titre-jeu">
+        <div class="largeur">
+          <p class="surtitre">Le défi</p>
+          <h2 id="titre-jeu">Chargez ce camion en 30 secondes</h2>
+          <p class="section__intro">
+            Placez les dix articles dans la caisse, vue de dessus. Glissez-les, ou choisissez un
+            article puis une case. Tournez-le avec le bouton ou la touche R. Un clic sur un article
+            posé le remet dans la liste. Ensuite, comparez avec le calcul de l’application.
+          </p>
+
+          <div class="jeu">
+            <div class="jeu__barre">
+              <button type="button" class="bouton bouton--principal" id="jeu-demarrer">
+                Commencer
+              </button>
+              <button type="button" class="bouton" id="jeu-tourner" disabled>
+                Tourner l’article (R)
+              </button>
+              <label class="case-a-cocher">
+                <input type="checkbox" id="jeu-sans-chrono" />
+                Jouer sans limite de temps
+              </label>
+              <p class="jeu__compteurs donnees" aria-hidden="true">
+                <span id="jeu-temps">30 s</span>
+                <span id="jeu-remplissage">0 % rempli</span>
+              </p>
+            </div>
+
+            <div class="jeu__zone">
+              <div>
+                <div class="reperes"><span>◂ Fond (cabine)</span><span>Portes ▸</span></div>
+                <div
+                  class="camion"
+                  id="jeu-camion"
+                  role="group"
+                  aria-label="Caisse du camion, 10 cases de long sur 4 de large"
+                ></div>
+              </div>
+              <div class="plateau">
+                <h3 class="plateau__titre">Articles à placer</h3>
+                <ul class="plateau__liste" id="jeu-articles"></ul>
+              </div>
+            </div>
+
+            <p class="annonce" id="jeu-annonce" role="status" aria-live="polite"></p>
+
+            <div class="resultat" id="jeu-resultat" hidden>
+              <h3 class="resultat__titre" id="resultat-titre" tabindex="-1">Votre résultat</h3>
+              <div class="resultat__scores">
+                <div class="score">
+                  <span class="score__libelle">Vous</span>
+                  <span class="score__valeur donnees" id="score-vous">0 %</span>
+                  <span class="score__detail" id="score-vous-detail"></span>
+                </div>
+                <div class="score score--algo">
+                  <span class="score__libelle">L’application</span>
+                  <span class="score__valeur donnees" id="score-algo">100 %</span>
+                  <span class="score__detail" id="score-algo-detail"></span>
+                </div>
+              </div>
+              <div class="resultat__solution">
+                <p class="legende">Le chargement calculé par l’application</p>
+                <div class="camion camion--solution" id="jeu-solution" aria-hidden="true"></div>
+              </div>
+              <p class="resultat__morale">
+                Sur un vrai quai, le calcul tient aussi compte du poids, de l’équilibre, des
+                articles fragiles et de l’ordre de livraison : la dernière commande livrée est
+                chargée en premier.
+              </p>
+              <div class="actions">
+                <button type="button" class="bouton" id="jeu-rejouer">Rejouer</button>
+                <a class="bouton bouton--principal" href="#contact">Tester dans votre dépôt</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Problème -->
+      <section class="section largeur" aria-labelledby="titre-probleme">
+        <p class="surtitre">Le constat</p>
+        <h2 id="titre-probleme">Charger un camion, ça ne s’apprend nulle part</h2>
+        <div class="trois-colonnes">
+          <article class="carte">
+            <h3>Un savoir-faire qui part à la retraite</h3>
+            <p>
+              Dans beaucoup de dépôts, les chargeurs qui savent tout faire tenir ont vingt ans de
+              métier. Quand ils partent, leurs astuces partent avec eux.
+            </p>
+          </article>
+          <article class="carte">
+            <h3>Des erreurs qui coûtent cher</h3>
+            <p>
+              Une fenêtre sous une palette, un article qui ne rentre plus, une commande au fond du
+              camion livrée en premier : c’est de la casse, un trajet en plus, un client qui
+              attend.
+            </p>
+          </article>
+          <article class="carte">
+            <h3>Des outils pensés pour le bureau</h3>
+            <p>
+              Les logiciels de plan de chargement existent, mais ils s’arrêtent au rapport
+              imprimé. Personne ne guide le chargeur sur le quai, devant le camion.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Fonctionnement -->
+      <section
+        id="fonctionnement"
+        class="section section--blanche"
+        aria-labelledby="titre-fonctionnement"
+      >
+        <div class="largeur">
+          <p class="surtitre">Comment ça marche</p>
+          <h2 id="titre-fonctionnement">Trois étapes, du bureau au quai</h2>
+          <ol class="etapes">
+            <li class="etape">
+              <span class="etape__numero donnees">01</span>
+              <h3>Choisissez les commandes</h3>
+              <p>
+                Les articles et les commandes du jour viennent de votre logiciel de gestion, ou
+                d’un catalogue simple si vous n’en avez pas. Vous décrivez une fois vos
+                articles hors norme : fragile, debout uniquement, rien dessus.
+              </p>
+            </li>
+            <li class="etape">
+              <span class="etape__numero donnees">02</span>
+              <h3>Calculez, puis ajustez</h3>
+              <p>
+                Le plan respecte le poids, l’équilibre et l’ordre de livraison. Un chargeur
+                expérimenté peut tout déplacer à la main : l’application vérifie chaque
+                position.
+              </p>
+            </li>
+            <li class="etape">
+              <span class="etape__numero donnees">03</span>
+              <h3>Chargez, guidé sur le quai</h3>
+              <p>
+                Sur une tablette près du camion, chaque article s’affiche à son tour, avec sa
+                place exacte. Un problème ? Signalez-le, le plan se recalcule.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section largeur contact" aria-labelledby="titre-contact">
+        <div class="contact__texte">
+          <p class="surtitre">Pour les professionnels</p>
+          <h2 id="titre-contact">Testez-le dans votre dépôt</h2>
+          <p>
+            Nous cherchons quelques entreprises pour tester l’application sur leurs vraies
+            livraisons. Laissez-nous vos coordonnées : nous vous recontactons pour en parler.
+          </p>
+          <p class="note">
+            Projet étudiant mené dans le cadre du Challenge Lean Startup de My Digital School.
+          </p>
+        </div>
+
+        <form class="carte formulaire" id="formulaire" novalidate>
+          <div class="resume-erreurs" id="resume-erreurs" tabindex="-1" hidden></div>
+
+          <div class="champ">
+            <label for="email">Adresse e-mail <span class="obligatoire">(obligatoire)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+            <p class="erreur" id="email-erreur" hidden></p>
+          </div>
+          <div class="champ">
+            <label for="nom">Nom</label>
+            <input id="nom" name="nom" type="text" autocomplete="name" maxlength="120" />
+          </div>
+          <div class="champ">
+            <label for="entreprise">Entreprise</label>
+            <input
+              id="entreprise"
+              name="entreprise"
+              type="text"
+              autocomplete="organization"
+              maxlength="200"
+            />
+          </div>
+          <div class="champ">
+            <label for="message">Votre activité, vos camions <span class="facultatif">(facultatif)</span></label>
+            <textarea id="message" name="message" rows="4" maxlength="2000"></textarea>
+          </div>
+          <div class="champ">
+            <label class="case-a-cocher">
+              <input id="consentement" name="consentement" type="checkbox" required />
+              J’accepte d’être recontacté au sujet de ce projet. Mes données ne servent qu’à cela
+              et sont supprimées à la fin du projet.
+            </label>
+            <p class="erreur" id="consentement-erreur" hidden></p>
+          </div>
+          <button type="submit" class="bouton bouton--principal bouton--large" id="envoyer">
+            Envoyer
+          </button>
+          <p class="annonce" id="formulaire-annonce" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="pied">
+      <div class="largeur pied__ligne">
+        <p>Plan de chargement · projet étudiant, Challenge Lean Startup My Digital School 2026</p>
+        <button type="button" class="lien" id="gerer-cookies">Gérer les cookies</button>
+      </div>
+    </footer>
+
+    <!-- Bandeau de consentement : mesure d'audience Microsoft Clarity -->
+    <section
+      class="consentement"
+      id="consentement-bandeau"
+      aria-labelledby="consentement-titre"
+      hidden
+    >
+      <h2 id="consentement-titre" class="consentement__titre">Mesure d’audience</h2>
+      <p>
+        Avec votre accord, nous utilisons Microsoft Clarity pour comprendre comment la page est
+        utilisée (clics, défilement, enregistrements anonymisés des visites). Les champs du
+        formulaire sont masqués. Vous pouvez changer d’avis à tout moment en bas de page.
+      </p>
+      <div class="actions">
+        <button type="button" class="bouton" id="consentement-refuser">Refuser</button>
+        <button type="button" class="bouton" id="consentement-accepter">Accepter</button>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
