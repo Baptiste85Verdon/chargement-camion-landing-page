@@ -1,4 +1,4 @@
-# Plan de chargement — landing page
+# PilPoil — landing page
 
 Page de présentation du projet (Challenge Lean Startup My Digital School 2026) :
 accroche, mini-jeu « Chargez ce camion en 30 secondes », fonctionnement, et
