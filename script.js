@@ -88,12 +88,31 @@
   // Rejouer l'animation du plan
   var replay = document.querySelector('[data-replay]');
   var plan = document.querySelector('.plan-svg');
+  // Relance automatique toutes les REJOUER_MS, seulement quand le plan est à l'écran
+  // et l'onglet visible (jamais avec « réduire les animations »).
+  var REJOUER_MS = 8000;
+  function rejouerPlan() {
+    plan.classList.add('is-reset');
+    void plan.getBoundingClientRect(); // force le recalcul pour relancer les animations
+    plan.classList.remove('is-reset');
+  }
   if (replay && plan) {
-    replay.addEventListener('click', function () {
-      plan.classList.add('is-reset');
-      void plan.getBoundingClientRect(); // force le recalcul pour relancer les animations
-      plan.classList.remove('is-reset');
-    });
+    var planVisible = true;
+    var minuterie = null;
+    var relancerMinuterie = function () {
+      clearInterval(minuterie);
+      minuterie = setInterval(function () {
+        if (planVisible && !document.hidden) { rejouerPlan(); }
+      }, REJOUER_MS);
+    };
+    replay.addEventListener('click', function () { rejouerPlan(); relancerMinuterie(); });
+    var animationsReduites = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!animationsReduites) {
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) { planVisible = e[0].isIntersecting; }).observe(plan);
+      }
+      relancerMinuterie();
+    }
   }
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

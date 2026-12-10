@@ -97,14 +97,14 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
 
         <!-- articles, dans l'ordre de chargement (du fond vers les portes) -->
         <g class="blk" style="--i:0"><rect x="81" y="224.3" width="138" height="114.7"/><text class="t-idx" x="89" y="240">01</text><text class="t-code" x="150" y="287">A01</text></g>
-        <g class="blk" style="--i:1"><rect x="81" y="61" width="138" height="114.7"/><text class="t-idx" x="89" y="77">02</text><text class="t-code" x="150" y="123">A02</text></g>
+        <g class="blk" style="--i:1"><rect x="81" y="61" width="138" height="161.3"/><text class="t-idx" x="89" y="77">02</text><text class="t-code" x="150" y="146">A02</text></g>
         <g class="blk" style="--i:2"><rect x="221" y="224.3" width="138" height="114.7"/><text class="t-idx" x="229" y="240">03</text><text class="t-code" x="290" y="287">A03</text></g>
         <g class="blk blk--stack" style="--i:3"><rect x="221" y="84.3" width="289.7" height="138"/><text class="t-idx" x="229" y="100">04 + 05</text><text class="t-code" x="366" y="158">A04 + A05</text></g>
         <g class="blk blk--stack" style="--i:4"><rect x="361" y="224.3" width="464.7" height="114.7"/><text class="t-idx" x="369" y="240">06 + 07</text><text class="t-code" x="593" y="287">A06 + A07</text></g>
         <g class="blk blk--stack" style="--i:5"><rect x="221" y="61" width="698" height="21.3"/><text class="t-idx" x="229" y="76">08 + 09 · A08 + A09</text></g>
         <g class="blk" style="--i:6"><rect x="512.7" y="84.3" width="173" height="19"/><text class="t-idx" x="520" y="98">10 · A10</text></g>
         <g class="blk" style="--i:7"><rect x="512.7" y="106.5" width="173" height="19"/><text class="t-idx" x="520" y="120">11 · A11</text></g>
-        <g class="blk" style="--i:8"><rect x="512.7" y="128.1" width="68" height="65"/><text class="t-idx" x="520" y="144">12</text><text class="t-code" x="547" y="170">A12</text></g>
+        <g class="blk" style="--i:8"><rect x="512.7" y="128.1" width="68" height="94.2"/><text class="t-idx" x="520" y="144">12</text><text class="t-code" x="547" y="185">A12</text></g>
 
         <!-- cotes -->
         <g class="fade-in">
@@ -114,14 +114,6 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
           <path class="dim" d="M56 60V340M48 60H64M48 340H64"/>
           <rect x="44" y="164" width="24" height="72" fill="#fff"/>
           <text class="t-dim" x="56" y="200" transform="rotate(-90 56 200)" dominant-baseline="middle">2 400 mm</text>
-        </g>
-
-        <!-- centre de gravité -->
-        <g class="cg">
-          <rect class="cg-tag" x="352" y="205" width="156" height="24" rx="2"/>
-          <text class="t-cg" x="359" y="221">CG à 2,23 m du fond</text>
-          <circle class="cg-ring" cx="340" cy="215" r="9"/>
-          <path class="cg-cross" d="M340 208V222M333 215H347"/>
         </g>
       </svg>
     </figure>
@@ -201,10 +193,10 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
             </div>
             <p class="ui-label">Commandes du jour</p>
             <ul class="ui-orders">
-              <li><i></i><span class="ui-tag">C1</span><span class="ui-name">Menuiserie Dubois</span><em>2 articles</em></li>
+              <li><i></i><span class="ui-tag">C1</span><span class="ui-name">Menuiserie Kelvaro</span><em>2 articles</em></li>
               <li><i></i><span class="ui-tag">C2</span><span class="ui-name">Chantier Les Ormeaux</span><em>3 articles</em></li>
-              <li><i></i><span class="ui-tag">C3</span><span class="ui-name">SCI Martin</span><em>4 articles</em></li>
-              <li><i></i><span class="ui-tag">C4</span><span class="ui-name">Maçonnerie Pereira</span><em>3 articles</em></li>
+              <li><i></i><span class="ui-tag">C3</span><span class="ui-name">SCI Valmoria</span><em>4 articles</em></li>
+              <li><i></i><span class="ui-tag">C4</span><span class="ui-name">Maçonnerie Tobrenia</span><em>3 articles</em></li>
             </ul>
             <div class="ui-foot"><span>12 articles</span><span class="ui-btn">Calculer le plan</span></div>
           </div>
@@ -239,19 +231,19 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
         <p>Vous vérifiez commande par commande où elle se trouve, vous ajustez si besoin, puis l'équipe suit le plan sur le quai.</p>
         <div class="ui ui--focus" data-observe-ui role="img" aria-label="Plan en vue de dessus avec la commande C2, Chantier Les Ormeaux, mise en évidence : ses trois articles sont près des portes, les autres sont en gris.">
           <div class="ui-body" aria-hidden="true">
-            <div class="ui-chips"><span>C1 Dubois</span><span class="is-on">C2 Les Ormeaux</span><span>C3 Martin</span><span>C4 Pereira</span></div>
+            <div class="ui-chips"><span>C1 Kelvaro</span><span class="is-on">C2 Les Ormeaux</span><span>C3 Valmoria</span><span>C4 Tobrenia</span></div>
             <p class="ui-sub">Chantier Les Ormeaux · 3 articles · livrée en 2<sup>e</sup></p>
             <svg class="ui-plan" viewBox="60 30 880 330" focusable="false">
               <text class="u-side" x="80" y="50">Fond (cabine)</text>
               <text class="u-side" x="920" y="50" text-anchor="end">Portes</text>
               <rect class="u-bed" x="80" y="60" width="840" height="280"/>
               <g class="u-off">
-                <rect x="81" y="224.3" width="138" height="114.7"/><rect x="81" y="61" width="138" height="114.7"/><rect x="221" y="224.3" width="138" height="114.7"/><rect x="221" y="84.3" width="289.7" height="138"/><rect x="361" y="224.3" width="464.7" height="114.7"/><rect x="221" y="61" width="698" height="21.3"/>
-                <text x="150" y="290">A01</text><text x="150" y="126">A02</text><text x="290" y="290">A03</text><text x="366" y="161">A05</text><text x="593" y="290">A07</text>
+                <rect x="81" y="224.3" width="138" height="114.7"/><rect x="81" y="61" width="138" height="161.3"/><rect x="221" y="224.3" width="138" height="114.7"/><rect x="221" y="84.3" width="289.7" height="138"/><rect x="361" y="224.3" width="464.7" height="114.7"/><rect x="221" y="61" width="698" height="21.3"/>
+                <text x="150" y="290">A01</text><text x="150" y="149">A02</text><text x="290" y="290">A03</text><text x="366" y="161">A05</text><text x="593" y="290">A07</text>
               </g>
               <g class="u-on">
-                <rect x="512.7" y="84.3" width="173" height="19"/><rect x="512.7" y="106.5" width="173" height="19"/><rect x="512.7" y="128.1" width="68" height="65"/>
-                <text x="547" y="168">A12</text><text class="u-start" x="700" y="112">A10, A11</text>
+                <rect x="512.7" y="84.3" width="173" height="19"/><rect x="512.7" y="106.5" width="173" height="19"/><rect x="512.7" y="128.1" width="68" height="94.2"/>
+                <text x="547" y="183">A12</text><text class="u-start" x="700" y="112">A10, A11</text>
               </g>
             </svg>
           </div>
@@ -280,7 +272,7 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
           <div class="tab-top"><strong>Étape 7 sur 12</strong></div>
           <div class="tab-prog"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
           <p class="tab-item">Botte de planches de pin</p>
-          <p class="tab-ref">A07 · SCI Martin, Bouguenais</p>
+          <p class="tab-ref">A07 · SCI Valmoria, Bouguenais</p>
           <p class="tab-how">À plat, à 2 400 mm du fond, contre la paroi gauche, posé sur A06.</p>
           <dl class="tab-data">
             <div><dt>Distance au fond</dt><dd>2 400 mm</dd></div>
@@ -295,9 +287,9 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
             <text class="d-side" x="80" y="48">Fond (cabine)</text>
             <text class="d-side" x="920" y="48" text-anchor="end">Portes</text>
             <rect class="d-bed" x="80" y="60" width="840" height="280"/>
-            <g class="d-done"><rect x="81" y="224.3" width="138" height="114.7"/><rect x="81" y="61" width="138" height="114.7"/><rect x="221" y="224.3" width="138" height="114.7"/><rect x="221" y="84.3" width="289.7" height="138"/>
-              <text x="150" y="287">A01</text><text x="150" y="123">A02</text><text x="290" y="287">A03</text><text x="366" y="158">A05</text></g>
-            <g class="d-next"><rect x="221" y="61" width="698" height="21.3"/><rect x="512.7" y="84.3" width="173" height="19"/><rect x="512.7" y="106.5" width="173" height="19"/><rect x="512.7" y="128.1" width="68" height="65"/></g>
+            <g class="d-done"><rect x="81" y="224.3" width="138" height="114.7"/><rect x="81" y="61" width="138" height="161.3"/><rect x="221" y="224.3" width="138" height="114.7"/><rect x="221" y="84.3" width="289.7" height="138"/>
+              <text x="150" y="287">A01</text><text x="150" y="146">A02</text><text x="290" y="287">A03</text><text x="366" y="158">A05</text></g>
+            <g class="d-next"><rect x="221" y="61" width="698" height="21.3"/><rect x="512.7" y="84.3" width="173" height="19"/><rect x="512.7" y="106.5" width="173" height="19"/><rect x="512.7" y="128.1" width="68" height="94.2"/></g>
             <g class="d-now"><rect x="361" y="224.3" width="464.7" height="114.7"/><text x="593" y="287">A07</text></g>
             <path class="d-dim" d="M80 372H920M80 364V380M920 364V380"/>
             <text class="d-dimt" x="500" y="402" text-anchor="middle">7 200 mm</text>

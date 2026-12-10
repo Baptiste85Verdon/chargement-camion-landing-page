@@ -14,14 +14,14 @@ Réglages Cloudflare : commande `npm run build` (copie le site dans `dist/`, san
 
 1. **Formulaire** : `data-endpoint` pointe vers la table Supabase `contacts_pro`, `data-apikey` porte la clé publique (`sb_publishable_…`, faite pour le navigateur ; la table accepte les ajouts, personne ne peut la lire). `script.js` envoie `{ email, message, consentement }` (le message dit la source et la page). Inscriptions : Supabase → Table Editor → `contacts_pro`. Ne jamais mettre ici la clé secrète.
 2. **Mesure** : `mesure.js` (chargé avant `script.js`) écoute `pilpoil:consent` et ne charge Microsoft Clarity (projet `zqmbzhk6cc`) qu'après « Accepter » ; visites étiquetées `source = landing`, événement `contact_envoye` à chaque inscription.
-3. **Page `confidentialite.html`** : hébergeur renseigné (Cloudflare Pages, e-mails chez Supabase). **Reste l'adresse e-mail de l'équipe** entre crochets.
+3. **Page `confidentialite.html`** : hébergeur renseigné (Cloudflare Pages, e-mails chez Supabase). L'adresse e-mail de l'équipe est à ajouter quand elle existera (texte provisoire en attendant).
 4. **Image de partage** : `og:image` en adresse complète, `og:url` ajouté.
 5. Les boutons `data-cta` (en-tête et hero) font défiler jusqu'au formulaire et y placent le curseur (`script.js`).
 
 ## Animations (toutes coupées avec `prefers-reduced-motion`)
 Déclenchement : quand le haut de l'élément passe au-dessus de 40 % de la hauteur de l'écran (constante `TRIGGER = 0.4` dans `script.js`, une seule valeur à changer). Au-dessus de 900 px, les écrans des étapes 2 et 3 se jouent quand leur carte devient l'étape en cours. Exceptions : le comparatif part quand le haut du tableau est à 25 % de l'écran (40 % sur mobile) et la FAQ à 30 % (3e paramètre de `playOnView`) ; le camion part juste avant que les liens du pied de page entrent à l'écran (filet de sécurité : bas de page).
 Principe : un petit script dans `<head>` ajoute la classe `.anim` sur `<html>` si le navigateur sait jouer les animations au défilement. Les états de départ (élément caché, trait à 0…) ne sont posés que sous `.anim` ; l'élément reçoit `.is-played` quand il arrive à l'écran (`playOnView` dans `script.js`). Sans JS, sans IntersectionObserver ou avec « réduire les animations » : tout est affiché tel quel. Si `script.js` ne charge pas, `.anim` est retirée au bout de 2,5 s.
-- Hero : le soulignement orange du titre se trace après 0,5 s (0,6 s). La caisse se dessine, les articles se rangent du fond vers les portes, le centre de gravité apparaît (≈ 3,6 s), bouton « Rejouer ».
+- Hero : le soulignement orange du titre se trace après 0,5 s (0,6 s). La caisse se dessine, les articles se rangent du fond vers les portes, bouton « Rejouer » ; l'animation se relance seule toutes les 8 s quand le plan est à l'écran (`REJOUER_MS` dans `script.js`).
 - Citations : le guillemet orange apparaît avec un léger rebond (0,8 s), décalé d'une citation à l'autre.
 - Avant/avec (« la bascule ») : la 1re carte commence comme les autres (« Aujourd'hui : votre équipe »), puis passe à PILPOIL (pointillés orange, étiquette « Pris en charge par PILPOIL »), puis la tâche se barre.
 - Étapes (au-dessus de 900 px) : les 3 cartes s'empilent, la liste de gauche suit (`--cover`).
@@ -39,7 +39,7 @@ Principe : un petit script dans `<head>` ajoute la classe `.anim` sur `<html>` s
 - Citations : reformulations fidèles des entretiens du 9/12 (FigJam, page Interview), seul « un Tetris » est mot pour mot. Aucune attribution affichée sous les citations. **Accord des deux personnes à obtenir.**
 - Comparatif : la colonne « Logiciel de tournées » est retirée tant que la question Nomadia n'est pas tranchée. Chaque cellule « Aujourd'hui » s'appuie sur un fait d'entretien.
 - FAQ : « Combien ça coûte ? » (prix non fixé) et « Que faites-vous de mon e-mail ? » engagent l'équipe : à valider.
-- Données d'exemple reprises du prototype (Menuiserie Dubois, Chantier Les Ormeaux, SCI Martin, Maçonnerie Pereira) : vérifier qu'elles ne désignent pas de vraies sociétés.
+- Données d'exemple : noms inventés (Menuiserie Kelvaro, SCI Valmoria, Maçonnerie Tobrenia ; Chantier Les Ormeaux est un nom de chantier).
 - Aucun chiffre de gain de temps, aucune date de démo.
 
 ## Historique

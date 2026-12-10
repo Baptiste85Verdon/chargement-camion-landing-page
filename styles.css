@@ -198,15 +198,11 @@ h2 {
 .plan-svg .t-idx { font-size: 13px; font-weight: 500; }
 .plan-svg .t-code { font-size: 17px; font-weight: 500; text-anchor: middle; }
 .plan-svg .t-dim { font-size: 15px; text-anchor: middle; fill: var(--ink); }
-.plan-svg .t-cg { font-size: 13px; fill: var(--ink); }
 .blk rect { fill: var(--blue-50); stroke: var(--blue); stroke-width: 2; }
 .blk--stack rect { fill: var(--blue-100); }
 .bed { fill: #FBFCFE; stroke: var(--blue); stroke-width: 2; }
 .gridline { stroke: #E3E9F2; stroke-width: 1; }
 .dim { stroke: var(--ink); stroke-width: 1.5; fill: none; }
-.cg-ring { fill: var(--white); stroke: var(--orange); stroke-width: 2.5; }
-.cg-cross { stroke: var(--orange); stroke-width: 2.5; }
-.cg-tag { fill: var(--white); stroke: var(--line); }
 
 /* Animation d'ouverture : la caisse se dessine, les colis se rangent du fond vers les portes.
    Aucun état de départ caché dans la feuille : si l'animation ne tourne pas, tout est visible. */
@@ -219,7 +215,6 @@ h2 {
 .fade-in { animation: fade .5s var(--ease) .5s backwards; }
 .blk { animation: drop .5s var(--ease) calc(.9s + var(--i) * .22s) backwards; }
 .blk rect { animation: settle .8s ease-out calc(.9s + var(--i) * .22s) backwards; }
-.cg { transform-box: fill-box; transform-origin: center; animation: pop .45s var(--ease) 3.2s backwards; }
 .plan-svg.is-reset, .plan-svg.is-reset * { animation: none !important; }
 
 /* Sections ------------------------------------------------------------------- */
