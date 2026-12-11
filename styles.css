@@ -9,7 +9,7 @@
 :root {
   /* Couleurs (bleu et orange du logo) */
   --blue: #1C3D75;
-  --orange: #EC5F18;
+  --orange: #F59E11;
   --ink: #0E1626;
   --paper: #F6F8FB;
   --line: #D5DDEA;
@@ -19,7 +19,7 @@
   --white: #FFFFFF;
   --on-blue: #C9D6EE;        /* texte secondaire sur fond bleu */
   --error-on-light: #B3330A;
-  --orange-text: #C2410C;      /* orange assombri pour du texte sur fond clair (contraste 4,9:1) */
+  --orange-text: #B45309;      /* orange assombri pour du texte sur fond clair (contraste 5:1) */
   --error-on-blue: #FFB38A;
   --field-line: #6B778B;      /* bordure des champs : 4,5:1 sur blanc (WCAG 1.4.11) */
 
@@ -104,7 +104,7 @@ h2 {
   transition: background-color .15s var(--ease), transform .15s var(--ease);
 }
 .btn--primary { background: var(--orange); color: var(--ink); }
-.btn--primary:hover { background: #FF7A33; }
+.btn--primary:hover { background: #F7B03F; }
 .btn--white { background: var(--white); color: var(--ink); }
 .btn--white:hover { background: var(--blue-50); }
 .btn--sm { min-height: 44px; padding: 0 20px; font-size: 1rem; }
@@ -248,7 +248,7 @@ figcaption { margin-top: 12px; font-size: .9375rem; color: var(--muted); }
 .seg { flex: 1 1 220px; min-height: 136px; padding: 22px 24px; border-radius: var(--r); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
 .seg small { font-size: .9375rem; font-weight: 500; }
 .seg strong { font-size: 1.375rem; font-weight: 600; line-height: 1.25; }
-.seg--out { flex: 1.5 1 300px; border: 2px dashed var(--orange); background: #FFF3EA; }
+.seg--out { flex: 1.5 1 300px; border: 2px dashed var(--orange); background: #FEF4E2; }
 .seg--out small { color: #8A3A0B; }
 .seg--keep { background: var(--white); color: var(--ink); border: 1px solid var(--line); }
 .seg--keep small { color: var(--muted); }
