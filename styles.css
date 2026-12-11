@@ -217,8 +217,8 @@ h2 {
 @keyframes pop { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
 .bed { animation: bed-draw .8s var(--ease) backwards; }
 .fade-in { animation: fade .5s var(--ease) .5s backwards; }
-.blk { animation: drop .5s var(--ease) calc(.9s + var(--i) * .22s) backwards; }
-.blk rect { animation: settle .8s ease-out calc(.9s + var(--i) * .22s) backwards; }
+.blk { animation: drop .5s var(--ease) calc(.28s + var(--i) * .12s) backwards; }
+.blk rect { animation: settle .6s ease-out calc(.28s + var(--i) * .12s) backwards; }
 .cg { transform-box: fill-box; transform-origin: center; animation: pop .45s var(--ease) 3.2s backwards; }
 .plan-svg.is-reset, .plan-svg.is-reset * { animation: none !important; }
 
@@ -382,9 +382,9 @@ figcaption { margin-top: 12px; font-size: .9375rem; color: var(--muted); }
 @keyframes tab-pulse { 0%, 100% { stroke-width: 4; } 50% { stroke-width: 8; } }
 .tab-prog i { transform-origin: left; transition: transform .35s var(--ease) calc(var(--n, 0) * 60ms); }
 .anim .tablet:not(.is-played) .tab-prog i:not(.off) { transform: scaleX(0); }
-.d-now { transition: opacity .45s var(--ease) .55s, transform .45s var(--ease) .55s; }
+.d-now { transition: opacity .45s var(--ease) .2s, transform .45s var(--ease) .2s; }
 .anim .tab-plan:not(.is-played) .d-now { opacity: 0; transform: translateY(-24px); }
-.tab-plan.is-played .d-now rect { animation: tab-pulse 1.6s ease-in-out 1.1s 2; }
+.tab-plan.is-played .d-now rect { animation: tab-pulse 1.6s ease-in-out .4s 2; }
 
 /* Comparatif : aujourd'hui / avec PILPOIL (colonne de droite encadrée), coches carrées comme les carrés du logo */
 .table-wrap { margin-top: clamp(24px, 4vw, 40px); }
@@ -653,7 +653,7 @@ td { color: var(--ink); }
 .ok-box { fill: var(--blue); }
 .ok-tick { fill: none; stroke: var(--white); stroke-width: 3.5; stroke-linecap: square; }
 .cg-tag { stroke: var(--blue); stroke-width: 2.5; filter: drop-shadow(0 10px 14px rgba(14, 22, 38, .25)); }
-.cg { animation-delay: 3.9s; }
+.cg { animation-delay: 2.1s; } /* dernier bloc posé : .28 + 11 × .12 + .5 */
 .fig-src a, .foot-src a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .fig-src a:hover { color: var(--blue); }
 .foot-src a:hover { color: var(--white); }
@@ -667,12 +667,12 @@ td { color: var(--ink); }
 .s-blk .n { font-family: var(--font-mono); font-weight: 500; fill: var(--blue); text-anchor: middle; }
 
 /* V4.3 Étape 1 : les commandes arrivent une à une, puis se chargent dans le camion (boum, boum) */
-.pk-row { transition: opacity .35s var(--ease), transform .35s var(--ease); transition-delay: calc(.1s + var(--i) * .18s); }
+.pk-row { transition: opacity .35s var(--ease), transform .35s var(--ease); transition-delay: calc(.05s + var(--i) * .08s); }
 .anim .ui--pick:not(.is-played) .pk-row { opacity: 0; transform: translateX(-24px); }
-.pk-row rect:not(.pk-card) { transition: fill .3s var(--ease), stroke .3s var(--ease); transition-delay: calc(1.15s + var(--i) * .4s); }
+.pk-row rect:not(.pk-card) { transition: fill .3s var(--ease), stroke .3s var(--ease); transition-delay: calc(.45s + var(--i) * .12s); }
 .ui--pick.is-played .pk-row rect:not(.pk-card) { fill: #EEF1F6; stroke: #9AA6BD; }
-.pk-drop { transition: opacity .2s linear, transform .45s cubic-bezier(.3, 1.45, .55, 1); transition-delay: calc(1s + var(--i) * .4s); }
+.pk-drop { transition: opacity .2s linear, transform .45s cubic-bezier(.3, 1.45, .55, 1); transition-delay: calc(.3s + var(--i) * .12s); }
 .anim .ui--pick:not(.is-played) .pk-drop { opacity: 0; transform: translateY(-70px); }
 .pk-load rect { fill: var(--blue-50); stroke: var(--blue); stroke-width: 2; }
 @keyframes pk-bump { 0%, 100% { transform: none; } 40% { transform: translateY(4px); } }
-.ui--pick.is-played .pk-body { animation: pk-bump .4s ease-out calc(1.3s) 4; }
+.ui--pick.is-played .pk-body { animation: pk-bump .3s ease-out .65s 2; } /* les 4 colis tombent entre .3 et .66 s, posés vers .75-1.1 s */

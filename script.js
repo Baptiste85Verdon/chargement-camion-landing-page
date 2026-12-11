@@ -120,20 +120,27 @@
 
   // Animations au défilement : l'élément reçoit .is-played quand il est assez visible.
   // L'état de départ est posé en CSS sous .anim (classe ajoutée dans <head>), donc rien ne « saute ».
-  // Ligne de déclenchement : l'animation part quand le HAUT de l'élément passe au-dessus
-  // de 40 % de la hauteur de l'écran (en partant du haut). Pour la régler, changer TRIGGER.
+  // Déclenchement : l'animation part dès que l'élément entre à l'écran, quand 10 % de
+  // l'élément (THRESHOLD) dépasse une ligne placée à 92 % de la hauteur de l'écran
+  // (ENTREE = marge basse de 8 %). Pour les éléments très hauts, on n'attend jamais plus
+  // que 15 % de l'écran (voir `seuil`), pour ne pas dépendre de la hauteur du bloc.
+  var ENTREE = '0px 0px -8% 0px';
+  var THRESHOLD = 0.1;
+  // Ligne des cartes empilées « Comment ça marche » (écran large) : inchangée, 40 %.
   var TRIGGER = 0.4;
-  function playOnView(els, onPlay, line) {
+  function playOnView(els, onPlay) {
     if (!els.length || !('IntersectionObserver' in window) || reduce) { return; }
     var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
+        var assez = entry.intersectionRatio >= THRESHOLD ||
+          entry.intersectionRect.height >= window.innerHeight * 0.15;
+        if (entry.isIntersecting && assez) {
           entry.target.classList.add('is-played');
           obs.unobserve(entry.target);
           if (onPlay) { onPlay(entry.target); }
         }
       });
-    }, { rootMargin: '0px 0px -' + Math.round((1 - (line || TRIGGER)) * 100) + '% 0px', threshold: 0 });
+    }, { rootMargin: ENTREE, threshold: [0, 0.05, THRESHOLD, 0.25, 0.5] });
     Array.prototype.forEach.call(els, function (el) { obs.observe(el); });
   }
 
@@ -258,9 +265,8 @@
   // C1 Comparatif : la colonne « Aujourd'hui » est là, puis la colonne PILPOIL monte cellule par cellule
   // et ses coches se posent une à une.
   Array.prototype.forEach.call(document.querySelectorAll('.col-us'), function (cell, i) { cell.style.setProperty('--row', i); });
-  // Écran large : tableau → plus tard (haut à 25 %). Mobile : cartes empilées très hautes → ligne normale,
-  // sinon les dernières cartes s'animeraient hors écran.
-  playOnView(document.querySelectorAll('[data-observe-compare]'), null, window.matchMedia('(max-width: 760px)').matches ? TRIGGER : 0.25);
+  // Même déclenchement que le reste : dès l'entrée à l'écran.
+  playOnView(document.querySelectorAll('[data-observe-compare]'));
 
   // Q1 FAQ : la première question s'ouvre toute seule, une fois, si personne n'en a encore ouvert.
   playOnView(document.querySelectorAll('[data-observe-faq]'), function (faq) {
@@ -273,8 +279,8 @@
           setTimeout(function () { faq.classList.remove('is-auto'); }, 900);
         }
       }
-    }, 600);
-  }, 0.3);
+    }, 300);
+  });
 
   // T1 Formulaire : des exemples d'e-mail s'écrivent puis s'effacent dans le champ, en boucle,
   // tant que la personne n'a pas cliqué dedans. La boucle se met en pause quand le champ n'est plus à l'écran.
