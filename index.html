@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PILPOIL : logiciel de plan de chargement pour véhicules utilitaires</title>
-<meta name="claude:search" content="Landing page du logiciel PILPOIL (projet étudiant, version 3.8) : plan de chargement des véhicules utilitaires et ordre de chargement. Hero bleu avec un plan animé, citations d'entretiens, étapes avec écrans redessinés, mode quai, comparatif, questions et formulaire e-mail.">
+<title>PILPOIL, landing V3</title>
+<meta name="claude:search" content="Landing page du logiciel PILPOIL (projet étudiant, version 4.2) : plan de chargement des véhicules utilitaires et ordre de chargement. Hero bleu avec un plan animé, citations d'entretiens, étapes avec écrans redessinés, mode quai, comparatif, questions et formulaire e-mail.">
 <meta name="description" content="PILPOIL calcule le plan de chargement de vos utilitaires et l'ordre de chargement. Sachez avant le départ si tout rentre. Chargé pile poil, du premier coup.">
 <meta name="theme-color" content="#1C3D75">
 <meta property="og:title" content="PILPOIL : chargé pile poil, du premier coup">
 <meta property="og:description" content="Le logiciel de plan de chargement pour les entreprises qui livrent. Sachez avant le départ si tout rentre, et dans quel ordre charger.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<!-- À la mise en ligne : remplacer par l'adresse complète (https://…/assets/og-image.png). -->
 <meta property="og:image" content="https://chargement-camion.pages.dev/assets/og-image.png">
 <meta property="og:url" content="https://chargement-camion.pages.dev/">
 <meta property="og:image:width" content="1200">
@@ -58,7 +59,7 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
       <a href="#fonctionnement">Comment ça marche</a>
       <a href="#questions">Questions</a>
     </nav>
-    <a class="btn btn--white btn--sm" href="#demo" data-cta>Me prévenir</a>
+    <a class="btn btn--white btn--sm" href="#demo" data-cta>Accès anticipé</a>
   </div>
 </header>
 
@@ -69,51 +70,51 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
 
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="lead">Le logiciel de plan de chargement pour les entreprises qui livrent. Sachez avant le départ si tout rentre dans le camion, et dans quel ordre charger.</p>
-        <a class="btn btn--primary" href="#demo" data-cta>Me prévenir de la démo</a>
+        <p class="lead">Le logiciel de plan de chargement pour les entreprises qui livrent. Sachez avant le départ si tout rentre, et dans quel ordre charger.</p>
+        <a class="btn btn--primary" href="#demo" data-cta>Demander un accès anticipé</a>
       </div>
 
     <!-- Plan d'exemple en vue de dessus : mêmes données que le prototype (caisse de 7 200 x 2 400 mm, 12 articles).
          Trois emplacements portent deux articles empilés (04 sous 05, 06 sous 07, 08 sous 09). -->
+    <!-- V4 : plan simplifié. Un camion vu de dessus, 12 colis numérotés dans l'ordre de chargement,
+         du fond vers les portes, puis « Tout rentre ». Plus de codes article, de cotes ni de centre de gravité. -->
     <figure class="plan-card">
       <div class="plan-head">
         <div>
           <p class="plan-title">Plan de chargement</p>
-          <p>Exemple, vue de dessus, 12 articles.</p>
+          <p>Un camion vu de dessus, 12 articles.</p>
         </div>
         <button class="btn btn--ghost" type="button" data-replay>Rejouer</button>
       </div>
-      <svg class="plan-svg" viewBox="0 0 1000 410" role="img" aria-label="Plan de chargement en vue de dessus : 12 articles se rangent du fond du camion vers les portes, dans l'ordre de chargement. Trois emplacements portent deux articles empilés.">
-        <!-- côtés -->
+      <svg class="plan-svg" viewBox="0 0 1000 410" role="img" aria-label="Camion vu de dessus : 12 articles (palettes, plaques, bottes de planches, poutres, fenêtres, carton) se rangent un par un, du fond vers les portes. À la fin : tout rentre, 12 sur 12.">
         <g class="fade-in">
-          <text class="t-side" x="80" y="44">Fond (cabine)</text>
-          <text class="t-side" x="500" y="44" text-anchor="middle">Paroi droite</text>
-          <text class="t-side" x="920" y="44" text-anchor="end">Portes, entrée des articles</text>
-          <text class="t-side" x="80" y="360">Paroi gauche</text>
+          <text class="t-side" x="84" y="44">Fond</text>
+          <text class="t-side" x="916" y="44" text-anchor="end">Portes</text>
         </g>
-        <!-- caisse -->
+        <path class="cab" d="M76 120H40Q22 120 22 140V260Q22 280 40 280H76Z"/>
         <rect class="bed" x="80" y="60" width="840" height="280"/>
-        <path class="gridline fade-in" d="M150 60V340M220 60V340M290 60V340M360 60V340M430 60V340M500 60V340M570 60V340M640 60V340M710 60V340M780 60V340M850 60V340M80 130H920M80 200H920M80 270H920"/>
-
-        <!-- articles, dans l'ordre de chargement (du fond vers les portes) -->
-        <g class="blk" style="--i:0"><rect x="81" y="224.3" width="138" height="114.7"/><text class="t-idx" x="89" y="240">01</text><text class="t-code" x="150" y="287">A01</text></g>
-        <g class="blk" style="--i:1"><rect x="81" y="61" width="138" height="161.3"/><text class="t-idx" x="89" y="77">02</text><text class="t-code" x="150" y="146">A02</text></g>
-        <g class="blk" style="--i:2"><rect x="221" y="224.3" width="138" height="114.7"/><text class="t-idx" x="229" y="240">03</text><text class="t-code" x="290" y="287">A03</text></g>
-        <g class="blk blk--stack" style="--i:3"><rect x="221" y="84.3" width="289.7" height="138"/><text class="t-idx" x="229" y="100">04 + 05</text><text class="t-code" x="366" y="158">A04 + A05</text></g>
-        <g class="blk blk--stack" style="--i:4"><rect x="361" y="224.3" width="464.7" height="114.7"/><text class="t-idx" x="369" y="240">06 + 07</text><text class="t-code" x="593" y="287">A06 + A07</text></g>
-        <g class="blk blk--stack" style="--i:5"><rect x="221" y="61" width="698" height="21.3"/><text class="t-idx" x="229" y="76">08 + 09 · A08 + A09</text></g>
-        <g class="blk" style="--i:6"><rect x="512.7" y="84.3" width="173" height="19"/><text class="t-idx" x="520" y="98">10 · A10</text></g>
-        <g class="blk" style="--i:7"><rect x="512.7" y="106.5" width="173" height="19"/><text class="t-idx" x="520" y="120">11 · A11</text></g>
-        <g class="blk" style="--i:8"><rect x="512.7" y="128.1" width="68" height="94.2"/><text class="t-idx" x="520" y="144">12</text><text class="t-code" x="547" y="185">A12</text></g>
-
-        <!-- cotes -->
+        <g class="blk blk--stack" style="--i:0"><rect x="84" y="64" width="120" height="128" rx="2"/><text class="t-num" x="144" y="139" style="font-size:30px">1</text></g>
+        <g class="blk blk--stack" style="--i:1"><rect x="84" y="196" width="120" height="140" rx="2"/><text class="t-num" x="144" y="277" style="font-size:30px">2</text></g>
+        <g class="blk blk--stack" style="--i:2"><rect x="208" y="208" width="120" height="128" rx="2"/><text class="t-num" x="268" y="283" style="font-size:30px">3</text></g>
+        <g class="blk" style="--i:3"><rect x="208" y="64" width="250" height="76" rx="2"/><text class="t-num" x="333" y="113" style="font-size:30px">4</text></g>
+        <g class="blk" style="--i:4"><rect x="208" y="144" width="250" height="60" rx="2"/><text class="t-num" x="333" y="185" style="font-size:30px">5</text></g>
+        <g class="blk blk--stack" style="--i:5"><rect x="332" y="208" width="380" height="60" rx="2"/><text class="t-num" x="522" y="249" style="font-size:30px">6</text></g>
+        <g class="blk blk--stack" style="--i:6"><rect x="332" y="272" width="380" height="64" rx="2"/><text class="t-num" x="522" y="315" style="font-size:30px">7</text></g>
+        <g class="blk" style="--i:7"><rect x="462" y="64" width="440" height="30" rx="2"/><text class="t-num" x="682" y="87" style="font-size:22px">8</text></g>
+        <g class="blk" style="--i:8"><rect x="462" y="98" width="440" height="30" rx="2"/><text class="t-num" x="682" y="121" style="font-size:22px">9</text></g>
+        <g class="blk blk--stack" style="--i:9"><rect x="462" y="132" width="150" height="72" rx="2"/><text class="t-num" x="537" y="179" style="font-size:30px">10</text></g>
+        <g class="blk blk--stack" style="--i:10"><rect x="616" y="132" width="150" height="72" rx="2"/><text class="t-num" x="691" y="179" style="font-size:30px">11</text></g>
+        <g class="blk" style="--i:11"><rect x="716" y="208" width="100" height="128" rx="2"/><text class="t-num" x="766" y="283" style="font-size:30px">12</text></g>
         <g class="fade-in">
-          <path class="dim" d="M80 382H920M80 374V390M920 374V390"/>
-          <rect x="452" y="372" width="96" height="20" fill="#fff"/>
-          <text class="t-dim" x="500" y="387">7 200 mm</text>
-          <path class="dim" d="M56 60V340M48 60H64M48 340H64"/>
-          <rect x="44" y="164" width="24" height="72" fill="#fff"/>
-          <text class="t-dim" x="56" y="200" transform="rotate(-90 56 200)" dominant-baseline="middle">2 400 mm</text>
+          <path class="dim" d="M84 378H900M886 368L902 378L886 388"/>
+          <rect x="378" y="366" width="244" height="24" fill="#fff"/>
+          <text class="t-dim" x="500" y="384">Ordre de chargement</text>
+        </g>
+        <g class="cg">
+          <rect class="cg-tag" x="318" y="352" width="364" height="54" rx="3"/>
+          <rect class="ok-box" x="338" y="365" width="28" height="28" rx="2"/>
+          <path class="ok-tick" d="M344 379l6 6 11-12"/>
+          <text class="t-ok" x="380" y="388">Tout rentre : 12 sur 12</text>
         </g>
       </svg>
     </figure>
@@ -129,13 +130,14 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
      Pas d'attribution affichée (décision de Cody, V3.8). -->
 <section class="section" id="probleme" aria-labelledby="h-probleme">
   <div class="wrap said">
-    <h2 id="h-probleme">Aujourd'hui, le chargement repose sur quelques personnes.</h2>
+    <h2 id="h-probleme">Chaque matin, le même Tetris.</h2>
     <div class="quotes">
-      <figure class="quote quote--lead">
-        <blockquote><p>Deux exploitants partent à la retraite. On veut être moins dépendants des compétences humaines.</p></blockquote>
-      </figure>
+      <div class="stat" data-observe-stat>
+        <p class="stat-num"><span>2 à 3</span>&nbsp;h</p>
+        <p class="stat-txt">pour charger un camion, de tête et à l'expérience.<small>Selon une coopérative de matériaux interrogée.</small></p>
+      </div>
       <figure class="quote">
-        <blockquote><p>Un chargement, c'est deux à trois heures. Un “Tetris”.</p></blockquote>
+        <blockquote><p>Deux exploitants partent à la retraite. On veut être moins dépendants des compétences humaines.</p></blockquote>
       </figure>
       <figure class="quote">
         <blockquote><p>Pas de plan, pas de logiciel&nbsp;: tout se fait à l'expérience.</p></blockquote>
@@ -144,11 +146,37 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
   </div>
 </section>
 
-<!-- ============ 2. AVANT / AVEC ============ -->
-<section class="section section--white" aria-labelledby="h-avant">
+<!-- ============ V4. CHIFFRES CLÉS : l'enjeu au-delà du quai (thème « Agir pour demain ») ============
+     Sources vérifiées le 11/12/2026, en lien sous chaque chiffre. Chiffre INRS : estimation de la note ND 2362 (2012). -->
+<section class="section section--white figures" aria-labelledby="h-chiffres">
   <div class="wrap">
-    <h2 id="h-avant">Le plan est prêt avant que le camion arrive.</h2>
-    <p class="section-lead">Aujourd'hui, un exploitant expérimenté juge de tête si ça passe et où poser quoi. PILPOIL calcule ce plan pour vous. Le jour où celui qui sait charger part, le plan, lui, reste.</p>
+    <h2 id="h-chiffres">Bien plus qu'une histoire de camion.</h2>
+    <div class="fig-grid" data-observe-figs>
+      <div class="fig">
+        <p class="fig-num" data-count="2000">2&nbsp;000</p>
+        <p class="fig-txt">départs à la retraite par jour en France. Le savoir-faire part avec eux.</p>
+        <p class="fig-src">Source : <a href="https://www.entreprises.cci-paris-idf.fr/fiches-pratiques/transmission-des-competences-des-seniors-comment-anticiper-les-departs-la-retraite" target="_blank" rel="noopener">CCI Paris Île-de-France, 2026</a></p>
+      </div>
+      <div class="fig">
+        <p class="fig-num" data-count="34" data-suffix="&nbsp;%">34&nbsp;%</p>
+        <p class="fig-txt">des émissions de gaz à effet de serre en France viennent des transports.</p>
+        <p class="fig-src">Source : <a href="https://www.statistiques.developpement-durable.gouv.fr/edition-numerique/chiffres-cles-transports/fr/18-emissions-de-gaz-a-effet" target="_blank" rel="noopener">SDES, Chiffres clés des transports 2026</a></p>
+      </div>
+      <div class="fig">
+        <p class="fig-num" data-count="10000">10&nbsp;000</p>
+        <p class="fig-txt">accidents par an liés à l'arrimage des charges, selon une estimation.</p>
+        <p class="fig-src">Source : <a href="https://www.inrs.fr/media.html?refINRS=ND+2362" target="_blank" rel="noopener">INRS, ND 2362, 2012</a></p>
+      </div>
+    </div>
+    <div class="mid-cta"><a class="btn btn--primary" href="#demo" data-cta>Demander un accès anticipé</a></div>
+  </div>
+</section>
+
+<!-- ============ 2. AVANT / AVEC ============ -->
+<section class="section" aria-labelledby="h-avant">
+  <div class="wrap">
+    <h2 id="h-avant">Quand vos anciens partent, le savoir-faire reste.</h2>
+    <p class="section-lead">PILPOIL calcule le plan que votre exploitant faisait de tête. Votre équipe garde ce qu'elle sait faire.</p>
     <div class="bar-avant" data-observe-once>
       <div class="seg seg--out">
         <small class="seg-label"><span class="lbl-before" aria-hidden="true">Aujourd'hui : votre équipe</span><span class="lbl-after">Pris en charge par PILPOIL</span></small>
@@ -166,137 +194,97 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
   </div>
 </section>
 
-<!-- ============ 3. COMMENT ÇA MARCHE : liste fixe à gauche, écrans qui s'empilent à droite ============
-     Écrans redessinés d'après le prototype (mêmes données : Porteur 7,2 m, 4 commandes, 12 articles). -->
-<section class="section" id="fonctionnement" aria-labelledby="h-etapes">
+<!-- ============ 3. COMMENT ÇA MARCHE (V4) : titre fixe à gauche, cartes qui s'empilent à droite ============
+     V4 : plus de liste d'étapes à gauche (elle répétait les titres des cartes), titres courts, une ligne de texte,
+     visuels simplifiés (blocs carrés, comme le logo) au lieu des écrans détaillés du logiciel.
+     Le mode quai est fusionné dans l'étape 3. -->
+<section class="section section--white" id="fonctionnement" aria-labelledby="h-etapes">
   <div class="wrap">
-    <h2 id="h-etapes">Trois étapes, du bureau au quai.</h2>
     <div class="stack">
     <div class="stack-side">
-      <ol class="stack-nav" aria-hidden="true">
-        <li class="is-current"><span>1</span>Vous préparez la tournée</li>
-        <li><span>2</span>PILPOIL calcule le plan</li>
-        <li><span>3</span>Vous vérifiez et chargez</li>
-      </ol>
+      <h2 id="h-etapes">Trois étapes, du bureau au quai.</h2>
     </div>
     <ol class="stack-cards">
       <li class="card" style="--k:0">
-        <div class="card-head"><span class="step-no" aria-hidden="true">1</span><h3>Vous préparez la tournée</h3></div>
-        <p>Vous choisissez le véhicule et les commandes du jour, à partir de votre catalogue d'articles.</p>
-        <div class="ui" role="img" aria-label="Écran de préparation : le Porteur 7,2 mètres est choisi et quatre commandes sont cochées, soit 12 articles.">
-          <div class="ui-body" aria-hidden="true">
-            <p class="ui-label">Véhicule</p>
-            <div class="ui-trucks">
-              <div class="ui-truck is-on"><b>Porteur 7,2 m</b><span>7 200 × 2 400 × 2 500</span></div>
-              <div class="ui-truck"><b>Porteur 6,2 m</b><span>6 200 × 2 450 × 2 400</span></div>
-              <div class="ui-truck"><b>Fourgon 20 m³</b><span>4 400 × 2 050 × 2 200</span></div>
-            </div>
-            <p class="ui-label">Commandes du jour</p>
-            <ul class="ui-orders">
-              <li><i></i><span class="ui-tag">C1</span><span class="ui-name">Menuiserie Kelvaro</span><em>2 articles</em></li>
-              <li><i></i><span class="ui-tag">C2</span><span class="ui-name">Chantier Les Ormeaux</span><em>3 articles</em></li>
-              <li><i></i><span class="ui-tag">C3</span><span class="ui-name">SCI Valmoria</span><em>4 articles</em></li>
-              <li><i></i><span class="ui-tag">C4</span><span class="ui-name">Maçonnerie Tobrenia</span><em>3 articles</em></li>
-            </ul>
-            <div class="ui-foot"><span>12 articles</span><span class="ui-btn">Calculer le plan</span></div>
-          </div>
+        <div class="card-head"><span class="step-no" aria-hidden="true">1</span><h3>Vous choisissez.</h3></div>
+        <p>Le camion et les commandes du jour.</p>
+        <div class="ui ui--pick" data-observe-ui role="img" aria-label="Quatre commandes, de 2 à 4 articles chacune, à charger dans un porteur de 7,2 mètres.">
+          <svg class="pick-svg" viewBox="0 0 660 300" aria-hidden="true" focusable="false">
+            <g class="pk-row" style="--i:0"><rect class="pk-card" x="10" y="30" width="280" height="42" rx="3"/><text class="pk-name" x="24" y="57">Commande 1</text><rect x="150" y="38" width="26" height="26"/><rect x="180" y="38" width="26" height="26"/></g>
+<g class="pk-row" style="--i:1"><rect class="pk-card" x="10" y="92" width="280" height="42" rx="3"/><text class="pk-name" x="24" y="119">Commande 2</text><rect x="150" y="100" width="26" height="26"/><rect x="180" y="100" width="26" height="26"/><rect x="210" y="100" width="26" height="26"/></g>
+<g class="pk-row" style="--i:2"><rect class="pk-card" x="10" y="154" width="280" height="42" rx="3"/><text class="pk-name" x="24" y="181">Commande 3</text><rect x="150" y="162" width="26" height="26"/><rect x="180" y="162" width="26" height="26"/><rect x="210" y="162" width="26" height="26"/><rect x="240" y="162" width="26" height="26"/></g>
+<g class="pk-row" style="--i:3"><rect class="pk-card" x="10" y="216" width="280" height="42" rx="3"/><text class="pk-name" x="24" y="243">Commande 4</text><rect x="150" y="224" width="26" height="26"/><rect x="180" y="224" width="26" height="26"/><rect x="210" y="224" width="26" height="26"/></g>
+            <path class="pk-arrow" d="M304 150H346M332 136L348 150L332 164"/>
+            <path class="pk-ground" d="M360 282H650"/>
+            <g class="pk-wheel"><circle cx="410" cy="252" r="22"/><circle class="pk-hub" cx="410" cy="252" r="8"/></g>
+            <g class="pk-wheel"><circle cx="602" cy="252" r="22"/><circle class="pk-hub" cx="602" cy="252" r="8"/></g>
+            <g class="pk-body"><rect class="pk-cargo" x="364" y="54" width="196" height="178" rx="4"/>
+            <g class="pk-load"><g class="pk-drop" style="--i:0"><rect x="380" y="174" width="40" height="40"/><rect x="424" y="158" width="40" height="56"/></g><g class="pk-drop" style="--i:1"><rect x="468" y="174" width="40" height="40"/><rect x="380" y="134" width="40" height="36"/><rect x="424" y="124" width="40" height="30"/></g><g class="pk-drop" style="--i:2"><rect x="512" y="186" width="32" height="28"/><rect x="468" y="142" width="40" height="28"/><rect x="512" y="160" width="32" height="22"/><rect x="424" y="96" width="40" height="24"/></g><g class="pk-drop" style="--i:3"><rect x="380" y="104" width="40" height="26"/><rect x="468" y="118" width="40" height="20"/><rect x="512" y="136" width="32" height="20"/></g></g>
+            <path class="pk-cab" d="M564 232V112H612L644 168V232Z"/>
+            <path class="pk-win" d="M576 124H606L628 162H576Z"/>
+            <rect class="pk-chassis" x="364" y="232" width="282" height="12" rx="2"/>
+            <rect class="pk-light" x="640" y="200" width="8" height="14"/>
+            <text class="pk-truck" x="462" y="86">Porteur 7,2 m</text></g>
+          </svg>
         </div>
       </li>
       <li class="card" style="--k:1">
-        <div class="card-head"><span class="step-no" aria-hidden="true">2</span><h3>PILPOIL calcule le plan</h3></div>
-        <p>Chaque article est placé, avec l'ordre de chargement du fond vers les portes. Vous voyez tout de suite si tout rentre.</p>
-        <div class="ui ui--calc" data-observe-ui role="img" aria-label="Ordre de chargement : 12 articles sur 12 rentrent dans le Porteur 7,2 mètres, listés du fond vers les portes, des palettes de parpaings au carton de quincaillerie.">
-          <div class="ui-body" aria-hidden="true">
+        <div class="card-head"><span class="step-no" aria-hidden="true">2</span><h3>PILPOIL calcule.</h3></div>
+        <p>Le plan est prêt, et vous savez tout de suite si tout rentre.</p>
+        <div class="ui ui--calc" data-observe-ui role="img" aria-label="Plan de chargement calculé : les 12 articles rentrent dans le camion.">
+          <div class="ui-body ui-body--plan" aria-hidden="true">
             <p class="ui-wait"><span>Calcul du plan…</span><i></i></p>
-            <p class="ui-ok"><i></i>Tout rentre : 12 articles sur 12, Porteur 7,2 m</p>
-            <ol class="ui-order">
-              <li><span>01</span><b class="ui-tag">C4</b>Palette de parpaings</li>
-              <li><span>02</span><b class="ui-tag">C4</b>Palette de sacs de ciment</li>
-              <li><span>03</span><b class="ui-tag">C4</b>Palette de parpaings</li>
-              <li><span>04</span><b class="ui-tag">C3</b>Plaques BA13</li>
-              <li><span>05</span><b class="ui-tag">C3</b>Plaques BA13</li>
-              <li><span>06</span><b class="ui-tag">C3</b>Botte de planches de pin</li>
-              <li><span>07</span><b class="ui-tag">C3</b>Botte de planches de pin</li>
-              <li><span>08</span><b class="ui-tag">C1</b>Poutre lamellé-collé</li>
-              <li><span>09</span><b class="ui-tag">C1</b>Poutre lamellé-collé</li>
-              <li><span>10</span><b class="ui-tag">C2</b>Fenêtre PVC 2 vantaux</li>
-              <li><span>11</span><b class="ui-tag">C2</b>Fenêtre PVC 2 vantaux</li>
-              <li><span>12</span><b class="ui-tag">C2</b>Carton de quincaillerie</li>
-            </ol>
-          </div>
-        </div>
-      </li>
-      <li class="card" style="--k:2">
-        <div class="card-head"><span class="step-no" aria-hidden="true">3</span><h3>Vous vérifiez et chargez</h3></div>
-        <p>Vous vérifiez commande par commande où elle se trouve, vous ajustez si besoin, puis l'équipe suit le plan sur le quai.</p>
-        <div class="ui ui--focus" data-observe-ui role="img" aria-label="Plan en vue de dessus avec la commande C2, Chantier Les Ormeaux, mise en évidence : ses trois articles sont près des portes, les autres sont en gris.">
-          <div class="ui-body" aria-hidden="true">
-            <div class="ui-chips"><span>C1 Kelvaro</span><span class="is-on">C2 Les Ormeaux</span><span>C3 Valmoria</span><span>C4 Tobrenia</span></div>
-            <p class="ui-sub">Chantier Les Ormeaux · 3 articles · livrée en 2<sup>e</sup></p>
+            <p class="ui-ok"><i></i>Tout rentre&nbsp;: 12&nbsp;articles sur&nbsp;12</p>
             <svg class="ui-plan" viewBox="60 30 880 330" focusable="false">
               <text class="u-side" x="80" y="50">Fond (cabine)</text>
               <text class="u-side" x="920" y="50" text-anchor="end">Portes</text>
               <rect class="u-bed" x="80" y="60" width="840" height="280"/>
-              <g class="u-off">
-                <rect x="81" y="224.3" width="138" height="114.7"/><rect x="81" y="61" width="138" height="161.3"/><rect x="221" y="224.3" width="138" height="114.7"/><rect x="221" y="84.3" width="289.7" height="138"/><rect x="361" y="224.3" width="464.7" height="114.7"/><rect x="221" y="61" width="698" height="21.3"/>
-                <text x="150" y="290">A01</text><text x="150" y="149">A02</text><text x="290" y="290">A03</text><text x="366" y="161">A05</text><text x="593" y="290">A07</text>
-              </g>
-              <g class="u-on">
-                <rect x="512.7" y="84.3" width="173" height="19"/><rect x="512.7" y="106.5" width="173" height="19"/><rect x="512.7" y="128.1" width="68" height="94.2"/>
-                <text x="547" y="183">A12</text><text class="u-start" x="700" y="112">A10, A11</text>
+              <g class="s-blk">
+                <g style="--i:0" class="alt"><rect x="84" y="64" width="120" height="128" rx="2"/><text class="n" x="144" y="139" style="font-size:30px">1</text></g>
+                <g style="--i:1" class="alt"><rect x="84" y="196" width="120" height="140" rx="2"/><text class="n" x="144" y="277" style="font-size:30px">2</text></g>
+                <g style="--i:2" class="alt"><rect x="208" y="208" width="120" height="128" rx="2"/><text class="n" x="268" y="283" style="font-size:30px">3</text></g>
+                <g style="--i:3"><rect x="208" y="64" width="250" height="76" rx="2"/><text class="n" x="333" y="113" style="font-size:30px">4</text></g>
+                <g style="--i:4"><rect x="208" y="144" width="250" height="60" rx="2"/><text class="n" x="333" y="185" style="font-size:30px">5</text></g>
+                <g style="--i:5" class="alt"><rect x="332" y="208" width="380" height="60" rx="2"/><text class="n" x="522" y="249" style="font-size:30px">6</text></g>
+                <g style="--i:6" class="alt"><rect x="332" y="272" width="380" height="64" rx="2"/><text class="n" x="522" y="315" style="font-size:30px">7</text></g>
+                <g style="--i:7"><rect x="462" y="64" width="440" height="30" rx="2"/><text class="n" x="682" y="87" style="font-size:22px">8</text></g>
+                <g style="--i:8"><rect x="462" y="98" width="440" height="30" rx="2"/><text class="n" x="682" y="121" style="font-size:22px">9</text></g>
+                <g style="--i:9" class="alt"><rect x="462" y="132" width="150" height="72" rx="2"/><text class="n" x="537" y="179" style="font-size:30px">10</text></g>
+                <g style="--i:10" class="alt"><rect x="616" y="132" width="150" height="72" rx="2"/><text class="n" x="691" y="179" style="font-size:30px">11</text></g>
+                <g style="--i:11"><rect x="716" y="208" width="100" height="128" rx="2"/><text class="n" x="766" y="283" style="font-size:30px">12</text></g>
               </g>
             </svg>
           </div>
         </div>
       </li>
+      <li class="card" style="--k:2">
+        <div class="card-head"><span class="step-no" aria-hidden="true">3</span><h3>Vous chargez.</h3></div>
+        <p>L'équipe suit le plan étape par étape, sur tablette ou imprimé.</p>
+        <figure class="tablet tablet--card" data-observe-tablet role="img" aria-label="Mode quai sur tablette : étape 7 sur 12, botte de planches de pin à poser à plat contre la paroi gauche. Le plan montre l'emplacement.">
+          <div class="tablet-screen" aria-hidden="true">
+            <div class="tab-panel">
+              <div class="tab-top"><strong>Étape 7 sur 12</strong></div>
+              <div class="tab-prog"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+              <p class="tab-item">Botte de planches de pin</p>
+              <p class="tab-how">À plat, contre la paroi gauche.</p>
+              <span class="tab-btn">Valider l'étape</span>
+            </div>
+            <div class="tab-plan">
+              <svg viewBox="50 20 900 340" focusable="false">
+                <text class="d-side" x="80" y="48">Fond (cabine)</text>
+                <text class="d-side" x="920" y="48" text-anchor="end">Portes</text>
+                <rect class="d-bed" x="80" y="60" width="840" height="280"/>
+                <g class="d-done"><rect x="84" y="64" width="120" height="128" rx="2"/><rect x="84" y="196" width="120" height="140" rx="2"/><rect x="208" y="208" width="120" height="128" rx="2"/><rect x="208" y="64" width="250" height="76" rx="2"/><rect x="208" y="144" width="250" height="60" rx="2"/><rect x="332" y="208" width="380" height="60" rx="2"/></g>
+                <g class="d-next"><rect x="462" y="64" width="440" height="30" rx="2"/><rect x="462" y="98" width="440" height="30" rx="2"/><rect x="462" y="132" width="150" height="72" rx="2"/><rect x="616" y="132" width="150" height="72" rx="2"/><rect x="716" y="208" width="100" height="128" rx="2"/></g>
+                <g class="d-now"><rect x="332" y="272" width="380" height="64" rx="2"/><text x="522" y="319">7</text></g>
+              </svg>
+            </div>
+          </div>
+        </figure>
+      </li>
     </ol>
     </div>
-  </div>
-</section>
-
-<!-- ============ 4. MODE QUAI ============ -->
-<section class="section section--tint" aria-labelledby="h-quai">
-  <div class="wrap dock">
-    <h2 id="h-quai">Pensé pour ceux qui chargent.</h2>
-    <p class="section-lead">Sur tablette ou imprimé, chaque étape dit quoi prendre et où le poser.</p>
-    <dl class="dock-points">
-      <div><dt>Quoi</dt><dd>L'article à prendre, avec sa commande.</dd></div>
-      <div><dt>Dans quel ordre</dt><dd>Du fond du camion vers les portes.</dd></div>
-      <div><dt>Où</dt><dd>La distance au fond, la paroi, la hauteur.</dd></div>
-    </dl>
-
-    <!-- Écran du mode quai, redessiné d'après le prototype (étape 7 sur 12). -->
-    <figure class="tablet" data-observe-tablet role="img" aria-label="Mode quai sur tablette : étape 7 sur 12, botte de planches de pin à poser à plat, à 2 400 mm du fond, contre la paroi gauche. Le plan de dessus montre l'emplacement.">
-      <div class="tablet-screen" aria-hidden="true">
-        <div class="tab-panel">
-          <div class="tab-top"><strong>Étape 7 sur 12</strong></div>
-          <div class="tab-prog"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
-          <p class="tab-item">Botte de planches de pin</p>
-          <p class="tab-ref">A07 · SCI Valmoria, Bouguenais</p>
-          <p class="tab-how">À plat, à 2 400 mm du fond, contre la paroi gauche, posé sur A06.</p>
-          <dl class="tab-data">
-            <div><dt>Distance au fond</dt><dd>2 400 mm</dd></div>
-            <div><dt>Paroi gauche</dt><dd>0 mm</dd></div>
-            <div><dt>Hauteur</dt><dd>400 mm</dd></div>
-            <div><dt>Poids</dt><dd>800 kg</dd></div>
-          </dl>
-          <span class="tab-btn">Valider l'étape</span>
-        </div>
-        <div class="tab-plan">
-          <svg viewBox="50 20 900 410" focusable="false">
-            <text class="d-side" x="80" y="48">Fond (cabine)</text>
-            <text class="d-side" x="920" y="48" text-anchor="end">Portes</text>
-            <rect class="d-bed" x="80" y="60" width="840" height="280"/>
-            <g class="d-done"><rect x="81" y="224.3" width="138" height="114.7"/><rect x="81" y="61" width="138" height="161.3"/><rect x="221" y="224.3" width="138" height="114.7"/><rect x="221" y="84.3" width="289.7" height="138"/>
-              <text x="150" y="287">A01</text><text x="150" y="146">A02</text><text x="290" y="287">A03</text><text x="366" y="158">A05</text></g>
-            <g class="d-next"><rect x="221" y="61" width="698" height="21.3"/><rect x="512.7" y="84.3" width="173" height="19"/><rect x="512.7" y="106.5" width="173" height="19"/><rect x="512.7" y="128.1" width="68" height="94.2"/></g>
-            <g class="d-now"><rect x="361" y="224.3" width="464.7" height="114.7"/><text x="593" y="287">A07</text></g>
-            <path class="d-dim" d="M80 372H920M80 364V380M920 364V380"/>
-            <text class="d-dimt" x="500" y="402" text-anchor="middle">7 200 mm</text>
-          </svg>
-        </div>
-      </div>
-    </figure>
+    <div class="mid-cta"><a class="btn btn--primary" href="#demo" data-cta>Demander un accès anticipé</a></div>
   </div>
 </section>
 
@@ -305,7 +293,7 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
      Chaque cellule « Aujourd'hui » s'appuie sur un fait des entretiens. -->
 <section class="section" aria-labelledby="h-comparatif">
   <div class="wrap">
-    <h2 id="h-comparatif">Ce qui change pour votre équipe.</h2>
+    <h2 id="h-comparatif">Ce que PILPOIL change sur le quai.</h2>
     <div class="table-wrap" data-observe-compare>
       <table>
         <thead>
@@ -331,6 +319,7 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
         </tbody>
       </table>
     </div>
+    <div class="mid-cta"><a class="btn btn--primary" href="#demo" data-cta>Demander un accès anticipé</a></div>
   </div>
 </section>
 
@@ -340,20 +329,20 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
     <h2 id="h-faq">Vos questions</h2>
     <div>
       <details>
-        <summary>Dois-je saisir mes articles à chaque tournée ?<svg class="chev" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></summary>
-        <p>Non. Vous renseignez les dimensions et le poids de vos articles une fois, dans le catalogue, puis vous les réutilisez à chaque tournée.</p>
+        <summary>Combien ça coûte ?<svg class="chev" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></summary>
+        <p>Le prix n'est pas encore fixé. Nous voulons d'abord mesurer, avec les entreprises qui testent la démo, ce que PILPOIL leur fait gagner.</p>
       </details>
       <details>
         <summary>Est-ce que ça remplace mon logiciel de tournées ?<svg class="chev" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></summary>
         <p>Non. Vous gardez votre ordre de livraison : PILPOIL s'occupe de ce qui se passe dans le camion. Le suivi de livraison viendra plus tard.</p>
       </details>
       <details>
-        <summary>Quelles contraintes sont prises en compte ?<svg class="chev" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></summary>
-        <p>Les dimensions et le poids de chaque article, l'ordre de livraison et le centre de gravité du chargement. Le gerbage, la fragilité et les matières dangereuses font partie de ce que nous testons : dites-nous vos règles en laissant votre e-mail.</p>
+        <summary>Dois-je saisir mes articles à chaque tournée ?<svg class="chev" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></summary>
+        <p>Non. Vous renseignez les dimensions et le poids de vos articles une fois, dans le catalogue, puis vous les réutilisez à chaque tournée.</p>
       </details>
       <details>
-        <summary>Combien ça coûte ?<svg class="chev" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></summary>
-        <p>Le prix n'est pas encore fixé. Nous voulons d'abord mesurer, avec les entreprises qui testent la démo, ce que PILPOIL leur fait gagner.</p>
+        <summary>Quelles contraintes sont prises en compte ?<svg class="chev" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></summary>
+        <p>Les dimensions et le poids de chaque article, l'ordre de livraison et le centre de gravité du chargement. Le gerbage, la fragilité et les matières dangereuses font partie de ce que nous testons : dites-nous vos règles en laissant votre e-mail.</p>
       </details>
       <details>
         <summary>Quand pourrai-je tester ?<svg class="chev" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></summary>
@@ -370,16 +359,16 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
 <!-- ============ 7. CTA FINAL ============ -->
 <section class="section final" id="demo" aria-labelledby="h-final">
   <div class="wrap">
-    <h2 id="h-final">Testez PILPOIL parmi les premiers.</h2>
-    <p class="section-lead">La démo n'est pas encore ouverte. Laissez votre e-mail professionnel : vous serez prévenu dès qu'elle l'est.</p>
+    <h2 id="h-final">Testez PILPOIL avant tout le monde.</h2>
+    <p class="section-lead">La démo n'est pas encore ouverte. Laissez votre e-mail professionnel : vous faites partie des premières entreprises à y accéder.</p>
     <form class="lead-form" data-lead-form data-source="final" data-endpoint="https://lsmrmiyqtzovpwqcrhqd.supabase.co/rest/v1/contacts_pro" data-apikey="sb_publishable_t8Sn5jq1OzsNa-CMDQwxhQ_cX8JvBPR" novalidate>
       <label for="email-final">E-mail professionnel</label>
       <div class="field">
         <input id="email-final" name="email" type="email" autocomplete="email" inputmode="email" placeholder="prenom@entreprise.fr" required aria-describedby="email-final-error email-final-info">
-        <button class="btn btn--primary" type="submit">Me prévenir</button>
+        <button class="btn btn--primary" type="submit">Demander l'accès</button>
       </div>
       <p class="error" id="email-final-error" role="alert" hidden></p>
-      <p class="form-info" id="email-final-info">Votre e-mail sert uniquement à vous prévenir de l'ouverture de la démo. <a href="confidentialite.html">Confidentialité</a></p>
+      <p class="form-info" id="email-final-info">Votre e-mail sert uniquement à vous donner accès à la démo. Sans engagement. <a href="confidentialite.html">Confidentialité</a></p>
     </form>
   </div>
 </section>
@@ -397,7 +386,7 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
         <a href="#probleme">Le problème</a>
         <a href="#fonctionnement">Comment ça marche</a>
         <a href="#questions">Questions</a>
-        <a href="#demo">Me prévenir</a>
+        <a href="#demo">Accès anticipé</a>
       </nav>
       <p>Projet étudiant réalisé à My Digital School, dans le cadre du Challenge Lean Startup.</p>
     </div>
@@ -405,6 +394,7 @@ if(ok){d.documentElement.classList.add('anim');setTimeout(function(){if(!window.
       <span>© 2026 PILPOIL</span>
       <span class="foot-links"><a href="confidentialite.html">Confidentialité et mentions légales</a><button type="button" class="linklike" data-cookie-open>Gérer les cookies</button></span>
     </div>
+    <p class="foot-src">Sources : entretiens menés le 9 décembre 2026 auprès de Céline C., responsable de projets logistiques, coopérative (bois, quincaillerie), et de Thierry B., chargement, fabrication de caisses. Noms d'emprunt, propos reformulés. Chiffres clés : <a href="https://www.entreprises.cci-paris-idf.fr/fiches-pratiques/transmission-des-competences-des-seniors-comment-anticiper-les-departs-la-retraite" target="_blank" rel="noopener">CCI Paris Île-de-France, « Transmission des compétences des seniors », 2026</a> ; <a href="https://www.statistiques.developpement-durable.gouv.fr/edition-numerique/chiffres-cles-transports/fr/18-emissions-de-gaz-a-effet" target="_blank" rel="noopener">SDES, Chiffres clés des transports, édition 2026</a> ; <a href="https://www.inrs.fr/media.html?refINRS=ND+2362" target="_blank" rel="noopener">INRS, note ND 2362, 2012</a>.</p>
   </div>
 </footer>
 

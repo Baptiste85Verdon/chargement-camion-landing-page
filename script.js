@@ -1,4 +1,4 @@
-/* PILPOIL, landing V3.8
+/* PILPOIL, landing V4 (base V3.8)
    - formulaire e-mail (validation, états, envoi si data-endpoint est renseigné)
    - bouton « Rejouer » de l'animation du plan
    - animation « retiré par PILPOIL » quand la barre avant/avec apparaît
@@ -27,7 +27,7 @@
       headers.Prefer = 'return=minimal';
       body = {
         email: payload.email,
-        message: 'Me prévenir de la démo (formulaire ' + payload.source + ', page ' + payload.page + ')',
+        message: 'Demande d\'accès anticipé (formulaire ' + payload.source + ', page ' + payload.page + ')',
         consentement: true
       };
     }
@@ -182,7 +182,8 @@
       });
       navItems.forEach(function (li, i) { li.classList.toggle('is-current', i === current); });
       var screen = cards[current].querySelector('[data-observe-ui]');
-      if (screen && !screen.classList.contains('is-played')) { screen.classList.add('is-played'); }
+      // L'écran ne se joue que si sa carte est vraiment à l'écran (sinon l'étape 1 se jouerait au chargement de la page).
+      if (screen && !screen.classList.contains('is-played') && cards[current].getBoundingClientRect().top < window.innerHeight * 0.6) { screen.classList.add('is-played'); }
     };
     var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -319,6 +320,24 @@
     typed.addEventListener('input', stop);
     playOnView([typed], function () { typeExample(); });
   }
+
+  // V4 : le chiffre géant du problème apparaît.
+  playOnView(document.querySelectorAll('[data-observe-stat]'));
+  // V4.2 Chiffres clés : les nombres comptent jusqu'à leur valeur (1,4 s), une fois.
+  playOnView(document.querySelectorAll('[data-observe-figs]'), function (grid) {
+    Array.prototype.forEach.call(grid.querySelectorAll('[data-count]'), function (el, k) {
+      var end = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix') || '', t0 = null, dur = 1400;
+      var fmt = function (v) { return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + suf.replace('&nbsp;', '\u00a0'); };
+      el.textContent = fmt(0);
+      var step = function (t) {
+        if (t0 === null) { t0 = t + k * 150; }
+        var p = Math.max(0, Math.min(1, (t - t0) / dur));
+        el.textContent = fmt(end * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) { requestAnimationFrame(step); }
+      };
+      requestAnimationFrame(step);
+    });
+  });
 
   // Citations : le guillemet apparaît.
   playOnView(document.querySelectorAll('.quote'));

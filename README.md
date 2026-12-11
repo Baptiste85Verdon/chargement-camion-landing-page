@@ -1,4 +1,4 @@
-# PILPOIL, landing V3.8
+# PILPOIL, landing V4 (base V3.11)
 
 Dossier statique : `index.html`, `confidentialite.html`, `styles.css`, `script.js`, `assets/` (polices IBM Plex, favicon, image de partage). Rien à compiler : ouvrir `index.html`.
 
@@ -8,20 +8,17 @@ Dossier statique : `index.html`, `confidentialite.html`, `styles.css`, `script.j
 - Titres : un seul H1 (`--h1`), tous les H2 en `--h2`, tous les H3 en `--h3`.
 - Une seule bande bleue pleine (le hero), plus l'en-tête et le pied de page.
 
-## Mise en ligne (fait)
-Site : https://chargement-camion.pages.dev (Cloudflare Pages, à chaque push sur `main`).
-Réglages Cloudflare : commande `npm run build` (copie le site dans `dist/`, sans dépendance, `scripts/construire.mjs`), dossier de sortie `dist`, `NODE_VERSION=22`.
-
-1. **Formulaire** : `data-endpoint` pointe vers la table Supabase `contacts_pro`, `data-apikey` porte la clé publique (`sb_publishable_…`, faite pour le navigateur ; la table accepte les ajouts, personne ne peut la lire). `script.js` envoie `{ email, message, consentement }` (le message dit la source et la page). Inscriptions : Supabase → Table Editor → `contacts_pro`. Ne jamais mettre ici la clé secrète.
-2. **Mesure** : `mesure.js` (chargé avant `script.js`) écoute `pilpoil:consent` et ne charge Microsoft Clarity (projet `zqmbzhk6cc`) qu'après « Accepter » ; visites étiquetées `source = landing`, événement `contact_envoye` à chaque inscription.
-3. **Page `confidentialite.html`** : hébergeur renseigné (Cloudflare Pages, e-mails chez Supabase). L'adresse e-mail de l'équipe est à ajouter quand elle existera (texte provisoire en attendant).
-4. **Image de partage** : `og:image` en adresse complète, `og:url` ajouté.
+## À brancher avant la mise en ligne (Baptiste)
+1. **Formulaire** (`<form data-lead-form data-source="final">`, en bas de page) : renseigner `data-endpoint` avec l'URL qui reçoit un POST JSON `{ email, source, page, sentAt }`. **Tant que `data-endpoint` est vide, rien n'est enregistré** alors que « Merci, c'est noté » s'affiche (la console avertit). Ne pas publier dans cet état.
+2. **Mesure** : l'événement `pilpoil:lead` est émis sur `document` à chaque envoi réussi (sans l'e-mail). Les mesures d'audience ne se chargent que si `pilpoil:consent` arrive avec `detail.analytics === true` (choix mémorisé dans `localStorage`, clé `pilpoil-consent`).
+3. **Page `confidentialite.html`** : compléter les deux éléments entre crochets (hébergeur, adresse e-mail de l'équipe). Elle est liée depuis le formulaire, la FAQ, le bandeau cookies et le pied de page.
+4. **Image de partage** : `og:image` pointe vers `assets/og-image.png` en chemin relatif ; mettre l'adresse complète (`https://…`) une fois le site en ligne.
 5. Les boutons `data-cta` (en-tête et hero) font défiler jusqu'au formulaire et y placent le curseur (`script.js`).
 
 ## Animations (toutes coupées avec `prefers-reduced-motion`)
 Déclenchement : quand le haut de l'élément passe au-dessus de 40 % de la hauteur de l'écran (constante `TRIGGER = 0.4` dans `script.js`, une seule valeur à changer). Au-dessus de 900 px, les écrans des étapes 2 et 3 se jouent quand leur carte devient l'étape en cours. Exceptions : le comparatif part quand le haut du tableau est à 25 % de l'écran (40 % sur mobile) et la FAQ à 30 % (3e paramètre de `playOnView`) ; le camion part juste avant que les liens du pied de page entrent à l'écran (filet de sécurité : bas de page).
 Principe : un petit script dans `<head>` ajoute la classe `.anim` sur `<html>` si le navigateur sait jouer les animations au défilement. Les états de départ (élément caché, trait à 0…) ne sont posés que sous `.anim` ; l'élément reçoit `.is-played` quand il arrive à l'écran (`playOnView` dans `script.js`). Sans JS, sans IntersectionObserver ou avec « réduire les animations » : tout est affiché tel quel. Si `script.js` ne charge pas, `.anim` est retirée au bout de 2,5 s.
-- Hero : le soulignement orange du titre se trace après 0,5 s (0,6 s). La caisse se dessine, les articles se rangent du fond vers les portes, bouton « Rejouer » ; l'animation se relance seule toutes les 8 s quand le plan est à l'écran (`REJOUER_MS` dans `script.js`).
+- Hero : le soulignement orange du titre se trace après 0,5 s (0,6 s). La caisse se dessine, les articles se rangent du fond vers les portes, le centre de gravité apparaît (≈ 3,6 s), bouton « Rejouer ».
 - Citations : le guillemet orange apparaît avec un léger rebond (0,8 s), décalé d'une citation à l'autre.
 - Avant/avec (« la bascule ») : la 1re carte commence comme les autres (« Aujourd'hui : votre équipe »), puis passe à PILPOIL (pointillés orange, étiquette « Pris en charge par PILPOIL »), puis la tâche se barre.
 - Étapes (au-dessus de 900 px) : les 3 cartes s'empilent, la liste de gauche suit (`--cover`).
@@ -39,7 +36,7 @@ Principe : un petit script dans `<head>` ajoute la classe `.anim` sur `<html>` s
 - Citations : reformulations fidèles des entretiens du 9/12 (FigJam, page Interview), seul « un Tetris » est mot pour mot. Aucune attribution affichée sous les citations. **Accord des deux personnes à obtenir.**
 - Comparatif : la colonne « Logiciel de tournées » est retirée tant que la question Nomadia n'est pas tranchée. Chaque cellule « Aujourd'hui » s'appuie sur un fait d'entretien.
 - FAQ : « Combien ça coûte ? » (prix non fixé) et « Que faites-vous de mon e-mail ? » engagent l'équipe : à valider.
-- Données d'exemple : noms inventés (Menuiserie Kelvaro, SCI Valmoria, Maçonnerie Tobrenia ; Chantier Les Ormeaux est un nom de chantier).
+- Données d'exemple reprises du prototype (Menuiserie Dubois, Chantier Les Ormeaux, SCI Martin, Maçonnerie Pereira) : vérifier qu'elles ne désignent pas de vraies sociétés.
 - Aucun chiffre de gain de temps, aucune date de démo.
 
 ## Historique
@@ -56,3 +53,12 @@ Principe : un petit script dans `<head>` ajoute la classe `.anim` sur `<html>` s
   - Bordure du champ e-mail à 4,5:1. Titre de page, description, image de partage.
   - Animations : plus de « saut » au déclenchement (états de départ posés avant l'affichage), 3 ajouts (calcul de l'étape 2, mise en évidence de l'étape 3, coche de confirmation).
   - Contrôlé à 1440, 1280, 1024, 768, 390 et 320 px : aucun débordement, aucune erreur console.
+- **V4** (11/12, retours des profs : « manque de punch », conviction qui doit monter au fil du scroll ; benchmarks Apple iPhone, Caats, Duolingo) :
+  - Boutons au ton B2B : « Recevoir l'invitation à la démo » (hero et après le comparatif), « Accès à la démo » (en-tête), « Recevoir l'invitation » (formulaire).
+  - Le problème : chiffre géant « 2 à 3 h » (entretien E2, sourcé « selon une coopérative interrogée ») + 2 citations.
+  - Avant/avec : titre « Quand vos anciens partent, le savoir-faire reste. »
+  - Étapes : liste de gauche supprimée (répétition), titres courts (« Vous choisissez. », « PILPOIL calcule. », « Vous chargez. »), une ligne de texte, visuels simplifiés (blocs carrés). Mode quai fusionné dans l'étape 3.
+  - Bouton répété après le comparatif. FAQ : objections B2B en premier (prix, tournées, saisie). CTA final : « Soyez parmi les premières entreprises à tester PILPOIL. », « Sans engagement ».
+- **V4.1** (11/12) : boutons « Demander un accès anticipé » (hero, après les chiffres, après les étapes, après le comparatif), « Accès anticipé » (en-tête), « Demander l'accès » (formulaire). Nouvelle section « Un enjeu qui dépasse le quai » (2 000 départs à la retraite par jour, 34 % des GES, 10 000 accidents d'arrimage, sources en petit, aussi dans le pied de page). Grands numéros d'étape orange. Étape 1 : « Commande 1 » à « Commande 4 », camion redessiné. Étape 2 : plan plein (12 articles numérotés), badge « Tout rentre » posé sur le plan. Étape 3 : même plan que l'étape 2.
+- **V4.2** (11/12) : hero simplifié (camion vu de dessus, 12 colis numérotés, flèche « Ordre de chargement », badge « Tout rentre : 12 sur 12 » à la fin ; plus de codes article, de cotes ni de centre de gravité). Titres plus courts (« Chaque matin, le même Tetris. », « Bien plus qu'une histoire de camion. », « Simple. Comme 1, 2, 3. », « Avant, de tête. Avec PILPOIL, au plan. »). Chiffres clés qui comptent jusqu'à leur valeur ; sources en liens externes (sous les chiffres et dans le pied de page) ; chiffre d'arrimage sourcé INRS ND 2362 (2012, estimation).
+- **V4.3** (11/12) : plan aux formes variées (palettes, plaques, bottes de planches, poutres longues, fenêtres, carton), identique dans le hero, l'étape 2 et l'étape 3 ; badge « Tout rentre » du hero sous le plan. Étape 1 animée : les 4 commandes arrivent une à une, puis leurs articles tombent dans le camion (le camion s'affaisse à chaque chargement) et les commandes chargées passent en gris. Titres : « Trois étapes, du bureau au quai. », « Ce que PILPOIL change sur le quai. ».
