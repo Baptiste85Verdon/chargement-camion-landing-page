@@ -8,12 +8,14 @@ Dossier statique : `index.html`, `confidentialite.html`, `styles.css`, `script.j
 - Titres : un seul H1 (`--h1`), tous les H2 en `--h2`, tous les H3 en `--h3`.
 - Une seule bande bleue pleine (le hero), plus l'en-tête et le pied de page.
 
-## À brancher avant la mise en ligne (Baptiste)
-1. **Formulaire** (`<form data-lead-form data-source="final">`, en bas de page) : renseigner `data-endpoint` avec l'URL qui reçoit un POST JSON `{ email, source, page, sentAt }`. **Tant que `data-endpoint` est vide, rien n'est enregistré** alors que « Merci, c'est noté » s'affiche (la console avertit). Ne pas publier dans cet état.
-2. **Mesure** : l'événement `pilpoil:lead` est émis sur `document` à chaque envoi réussi (sans l'e-mail). Les mesures d'audience ne se chargent que si `pilpoil:consent` arrive avec `detail.analytics === true` (choix mémorisé dans `localStorage`, clé `pilpoil-consent`).
-3. **Page `confidentialite.html`** : compléter les deux éléments entre crochets (hébergeur, adresse e-mail de l'équipe). Elle est liée depuis le formulaire, la FAQ, le bandeau cookies et le pied de page.
-4. **Image de partage** : `og:image` pointe vers `assets/og-image.png` en chemin relatif ; mettre l'adresse complète (`https://…`) une fois le site en ligne.
-5. Les boutons `data-cta` (en-tête et hero) font défiler jusqu'au formulaire et y placent le curseur (`script.js`).
+## Mise en ligne (fait)
+Site : https://chargement-camion.pages.dev (Cloudflare Pages, à chaque push sur `main`). Réglages : commande `npm run build` (copie le site dans `dist/`, sans dépendance), sortie `dist`, `NODE_VERSION=22`.
+
+1. **Formulaire** : `data-endpoint` = table Supabase `contacts_pro`, `data-apikey` = clé publique (`sb_publishable_…`). `script.js` envoie `{ email, message, consentement }`. Demandes : Supabase → Table Editor → `contacts_pro`. Jamais la clé secrète ici.
+2. **Mesure** : `mesure.js` (avant `script.js`) charge Clarity (projet `zqmbzhk6cc`) seulement après « Accepter ». Liste des étiquettes et événements en tête du fichier. **À chaque nouvelle version : mettre à jour `VERSION`** (pour comparer les versions dans Clarity) et, si la FAQ, les sections ou les boutons changent, les listes `sections`, `sujets` et `endroits`.
+3. **`confidentialite.html`** : hébergeur renseigné ; adresse e-mail de l'équipe à ajouter quand elle existera (texte provisoire).
+4. **Image de partage** : adresse complète, `og:url` ajouté.
+5. Le plan du hero se relance seul toutes les 8 s quand il est à l'écran (`REJOUER_MS` dans `script.js`).
 
 ## Animations (toutes coupées avec `prefers-reduced-motion`)
 Déclenchement : quand le haut de l'élément passe au-dessus de 40 % de la hauteur de l'écran (constante `TRIGGER = 0.4` dans `script.js`, une seule valeur à changer). Au-dessus de 900 px, les écrans des étapes 2 et 3 se jouent quand leur carte devient l'étape en cours. Exceptions : le comparatif part quand le haut du tableau est à 25 % de l'écran (40 % sur mobile) et la FAQ à 30 % (3e paramètre de `playOnView`) ; le camion part juste avant que les liens du pied de page entrent à l'écran (filet de sécurité : bas de page).
