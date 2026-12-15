@@ -253,11 +253,8 @@ figcaption { margin-top: 12px; font-size: .9375rem; color: var(--muted); }
 .seg--keep { background: var(--white); color: var(--ink); border: 1px solid var(--line); }
 .seg--keep small { color: var(--muted); }
 .seg--keep strong { font-weight: 500; }
-.strike { background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 100% 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.strike { transition: background-size .7s var(--ease) .9s; }
-.anim .bar-avant:not(.is-played) .strike { background-size: 0 3px; }
 /* A1 « La bascule » : la 1re carte commence comme les autres (tâche de votre équipe),
-   puis passe à PILPOIL (pointillés orange, étiquette qui change), puis la tâche se barre. */
+   puis passe à PILPOIL (pointillés orange, étiquette qui change). */
 .seg-label { display: grid; }
 .seg-label > span { grid-area: 1 / 1; transition: opacity .35s var(--ease) .4s; }
 .lbl-before { opacity: 0; color: var(--muted); }

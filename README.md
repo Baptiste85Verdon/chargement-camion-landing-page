@@ -3,7 +3,7 @@
 Dossier statique : `index.html`, `confidentialite.html`, `styles.css`, `script.js`, `assets/` (polices IBM Plex, favicon, image de partage). Rien à compiler : ouvrir `index.html`.
 
 ## Design (bloc `:root` en tête de `styles.css`)
-- Couleurs : bleu du logo `#1C3D75`, orange du logo `#EC5F18` (boutons et barres seulement, texte encre dessus), encre `#0E1626`, fonds clairs. Bordure des champs `--field-line #6B778B` (4,5:1 sur blanc).
+- Couleurs : bleu du logo `#1C3D75`, orange du logo `#F59E11` (boutons et barres seulement, texte encre dessus), encre `#0E1626`, fonds clairs. Bordure des champs `--field-line #6B778B` (4,5:1 sur blanc).
 - Angles : `--r: 4px` partout. Polices : IBM Plex Sans (titres et texte), IBM Plex Mono (données uniquement).
 - Titres : un seul H1 (`--h1`), tous les H2 en `--h2`, tous les H3 en `--h3`.
 - Une seule bande bleue pleine (le hero), plus l'en-tête et le pied de page.
@@ -22,7 +22,7 @@ Déclenchement : dès que l'élément entre à l'écran, quand 10 % de l'éléme
 Principe : un petit script dans `<head>` ajoute la classe `.anim` sur `<html>` si le navigateur sait jouer les animations au défilement. Les états de départ (élément caché, trait à 0…) ne sont posés que sous `.anim` ; l'élément reçoit `.is-played` quand il arrive à l'écran (`playOnView` dans `script.js`). Sans JS, sans IntersectionObserver ou avec « réduire les animations » : tout est affiché tel quel. Si `script.js` ne charge pas, `.anim` est retirée au bout de 2,5 s.
 - Hero : le soulignement orange du titre se trace après 0,5 s (0,6 s). La caisse se dessine, les articles se rangent du fond vers les portes, premier colis à 0,28 s, un colis toutes les 0,12 s, badge « Tout rentre » à 2,1 s (≈ 2,5 s en tout), bouton « Rejouer ».
 - Citations : le guillemet orange apparaît avec un léger rebond (0,8 s), décalé d'une citation à l'autre.
-- Avant/avec (« la bascule ») : la 1re carte commence comme les autres (« Aujourd'hui : votre équipe »), puis passe à PILPOIL (pointillés orange, étiquette « Pris en charge par PILPOIL »), puis la tâche se barre.
+- Avant/avec (« la bascule ») : la 1re carte commence comme les autres (« Aujourd'hui : votre équipe »), puis passe à PILPOIL (pointillés orange, étiquette « Pris en charge par PILPOIL ») ; la tâche n’est pas barrée.
 - Étapes (au-dessus de 900 px) : les 3 cartes s'empilent, la liste de gauche suit (`--cover`).
 - Étape 2 : « Calcul du plan… » (barre de chargement), puis les 12 lignes de l'ordre de chargement se placent une à une et « Tout rentre » s'affiche.
 - Étape 3 : la commande C2 est sélectionnée, ses 3 articles restent en bleu, le reste passe en gris.

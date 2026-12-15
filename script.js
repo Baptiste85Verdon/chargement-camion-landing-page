@@ -1,7 +1,7 @@
 /* PILPOIL, landing V4 (base V3.8)
    - formulaire e-mail (validation, états, envoi si data-endpoint est renseigné)
    - bouton « Rejouer » de l'animation du plan
-   - animation « retiré par PILPOIL » quand la barre avant/avec apparaît
+   - bascule « votre équipe » → « PILPOIL » quand la barre avant/avec apparaît
    Aucun traceur ici : Baptiste peut écouter l'événement `pilpoil:lead` (voir README). */
 (function () {
   'use strict';
@@ -144,7 +144,7 @@
     Array.prototype.forEach.call(els, function (el) { obs.observe(el); });
   }
 
-  // Avant/avec : le trait barre la tâche prise en charge par PILPOIL.
+  // Avant/avec : la carte passe de « votre équipe » à « PILPOIL » (sans barrer la tâche).
   playOnView(document.querySelectorAll('[data-observe-once]'));
 
   // Étape 2 : les lignes de l'ordre de chargement se placent une à une, puis « Tout rentre ».
